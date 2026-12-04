@@ -18,6 +18,20 @@ section per version, newest first, each ending with a `---` line.
 
 ---
 
+## v0.6.1
+
+**Date:** 2026-12-04
+**Previous release:** v0.6.0
+
+### Changed
+
+- The IEC 104 wendy512 adapter's `go.mod` declares `go 1.26.0` (was `go 1.23`), the organisation's Go floor from otfabric/engineering policy 1.9 (GO-001); the other Go adapters and `own/go-iec60870-5` already declared 1.26.0. The adapter was already built with Go 1.27.4 (`golang:1.27.4-trixie`, by digest); only the language version and the default `GODEBUG` settings of its binary follow the new directive. Its sources, upstream pins and `go.sum` are unchanged; `go mod tidy` changes nothing else, and `go build` and `go vet` pass (the adapter has no Go tests).
+- otfabric/engineering policy 1.9: `.otfabric/policy.yaml`, the policy workflow (`otfabric-policy@v1.9.0`) and AGENTS.md (was 1.7).
+
+The reference images keep their implementation pins; they are rebuilt and published as `v0.6.1`.
+
+---
+
 ## v0.6.0
 
 **Date:** 2026-11-15
