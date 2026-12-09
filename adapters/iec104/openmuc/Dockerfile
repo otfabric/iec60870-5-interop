@@ -13,7 +13,7 @@
 # Docker Hub's pull rate limit (see the Makefile).
 ARG BASE_REGISTRY=docker.io/library
 ARG MAVEN_DIGEST=sha256:93b8a14ea2f412782e4e842651273b4d903e35cc496284f178fbbe2d67d00976
-ARG JRE_DIGEST=sha256:d9a39a23634650173f1e2bbc176227af9728587ecf0f4b62d53e9355cd7a19ab
+ARG JRE_DIGEST=sha256:22979b66470fe2b26bfe2716793388ddcc131cc6965772f1d0383c8154138fdd
 
 # ---------------------------------------------------------------------------
 # Stage 1: build the adapter jar (j60870 and Gson shaded in)

@@ -19,7 +19,7 @@
 # Docker Hub's pull rate limit (see the Makefile).
 ARG BASE_REGISTRY=docker.io/library
 ARG MAVEN_DIGEST=sha256:93b8a14ea2f412782e4e842651273b4d903e35cc496284f178fbbe2d67d00976
-ARG JRE_DIGEST=sha256:d9a39a23634650173f1e2bbc176227af9728587ecf0f4b62d53e9355cd7a19ab
+ARG JRE_DIGEST=sha256:22979b66470fe2b26bfe2716793388ddcc131cc6965772f1d0383c8154138fdd
 
 # ---------------------------------------------------------------------------
 # Stage 1: digitalpetri/iec60870 from a pinned commit, then the adapter jar
@@ -28,8 +28,8 @@ FROM ${BASE_REGISTRY}/maven:3.9-eclipse-temurin-25@${MAVEN_DIGEST} AS build
 
 ARG DIGITALPETRI_REPO=https://github.com/digitalpetri/iec60870.git
 # No release yet: the version is the abbreviated commit, as for print-capabilities.
-ARG DIGITALPETRI_VERSION=33e52b3
-ARG DIGITALPETRI_SHA=33e52b360c0fa9bc6099eb0b0aa19eed1eff9ad0
+ARG DIGITALPETRI_VERSION=97e2c38
+ARG DIGITALPETRI_SHA=97e2c38ef76311a32d27ff5daf8a4249954859d6
 
 # Fetched by commit, so the pin is the hash and not a branch that moves.
 WORKDIR /src/iec60870
@@ -71,8 +71,8 @@ RUN mkdir -p /out/licenses/digitalpetri-iec60870 \
 FROM ${BASE_REGISTRY}/eclipse-temurin:25-jre-noble@${JRE_DIGEST} AS runtime
 
 ARG ADAPTER_VERSION=dev
-ARG DIGITALPETRI_VERSION=33e52b3
-ARG DIGITALPETRI_SHA=33e52b360c0fa9bc6099eb0b0aa19eed1eff9ad0
+ARG DIGITALPETRI_VERSION=97e2c38
+ARG DIGITALPETRI_SHA=97e2c38ef76311a32d27ff5daf8a4249954859d6
 
 RUN useradd --uid 10001 --no-create-home --shell /usr/sbin/nologin interop \
     && mkdir -p /run/iec60870-5-interop /app \

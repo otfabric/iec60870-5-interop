@@ -4,6 +4,7 @@
 one disagrees with versions.yaml, the check exits 1 and says where."""
 
 import os
+import re
 import shutil
 import subprocess
 import tempfile
@@ -39,6 +40,15 @@ class CheckVersions(unittest.TestCase):
         self.assertEqual(text.count(old), count, "%s: %r" % (path, old))
         with open(path, "w", newline="") as f:
             f.write(text.replace(old, new))
+
+    def edit_re(self, path, pattern, repl, count=1):
+        path = os.path.join(self.root, path)
+        with open(path, newline="") as f:
+            text = f.read()
+        text, n = re.subn(pattern, repl, text)
+        self.assertEqual(n, count, "%s: %r" % (path, pattern))
+        with open(path, "w", newline="") as f:
+            f.write(text)
 
     def check(self):
         p = subprocess.run(["bash", "scripts/check-versions.sh"], cwd=self.root, capture_output=True, text=True)
@@ -88,12 +98,12 @@ class CheckVersions(unittest.TestCase):
         self.assertFails("iec103-open103 source_sha256: '' is not a SHA-256")
 
     def test_a_tool_image_without_a_digest_fails(self):
-        self.edit("Makefile", "koalaman/shellcheck:v0.11.0@sha256:61862eba1fcf09a484ebcc6feea46f1782532571a34ed51fedf90dd25f925a8d",
-                  "koalaman/shellcheck:stable")
+        self.edit_re("Makefile", r"koalaman/shellcheck:v[0-9.]+@sha256:[0-9a-f]{64}", "koalaman/shellcheck:stable")
         self.assertFails("Makefile SHELLCHECK_IMAGE")
 
     def test_a_tool_image_that_versions_yaml_does_not_record_fails(self):
-        self.edit("Makefile", "python:3.12.16-slim@sha256:5e2b", "python:3.12.16-slim@sha256:0000")
+        # Whatever digest is pinned today: a bump of the image must not break the test.
+        self.edit_re("Makefile", r"(python:[0-9.]+-slim@sha256:)[0-9a-f]{4}", r"\g<1>0000")
         self.assertFails("Makefile PYTHON_IMAGE")
 
     def test_a_govulncheck_of_ci_that_versions_yaml_does_not_record_fails(self):

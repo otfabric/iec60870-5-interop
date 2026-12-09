@@ -140,7 +140,7 @@ one of them to `/licenses/<module path>/` and fails when one has none.
 
 | Component | Version | Licence | Source |
 |-----------|---------|---------|--------|
-| digitalpetri/iec60870 (modules iec60870-core, -cs101, -cs104, -application, -transport-tcp, -tcp) | commit `33e52b360c0fa9bc6099eb0b0aa19eed1eff9ad0` (0.1.0-SNAPSHOT, no release) | EPL-2.0 | https://github.com/digitalpetri/iec60870 |
+| digitalpetri/iec60870 (modules iec60870-core, -cs101, -cs104, -application, -transport-tcp, -tcp) | commit `97e2c38ef76311a32d27ff5daf8a4249954859d6` (0.1.0-SNAPSHOT, no release) | EPL-2.0 | https://github.com/digitalpetri/iec60870 |
 | Netty (buffer, codec, common, handler, resolver, transport, transport-native-unix-common) | 4.1.140.Final | Apache-2.0 | https://netty.io (Maven Central) |
 | SLF4J API and simple binding | 2.0.20 | MIT | https://www.slf4j.org (Maven Central) |
 | JSpecify | 1.0.1 | Apache-2.0 | https://jspecify.dev (Maven Central) |
@@ -180,7 +180,7 @@ is kept with the others.
 
 | Component | Version | Licence | Source |
 |-----------|---------|---------|--------|
-| masarray/ARIEC103 (ArIEC103.Core, ArIEC103.Master) | commit `ec08dd73991be646864aef55e6a5538b78129db8` (v1.2.31-3, Directory.Build.props 1.3.0) | Apache-2.0 | https://github.com/masarray/ARIEC103 |
+| masarray/ARIEC103 (ArIEC103.Core, ArIEC103.Master) | commit `41c42800edf77515ae8dbd83750185e50dfee42f` (v1.2.31-5, Directory.Build.props 1.3.0) | Apache-2.0 | https://github.com/masarray/ARIEC103 |
 | System.IO.Ports and its runtime packages (NuGet) | 8.0.0, content hashes in `adapters/iec103/ariec103/packages.lock.json` | MIT | https://github.com/dotnet/runtime |
 | .NET 8 runtime and base system | `mcr.microsoft.com/dotnet/runtime:8.0-bookworm-slim`, by digest | MIT; various (Debian bookworm) | https://github.com/dotnet/dotnet-docker |
 | Adapter | this repository, `adapters/iec103/ariec103/`, `adapters/iec103/common/dotnet/` | GPL-3.0-or-later | https://github.com/otfabric/iec60870-5-interop |
@@ -203,7 +203,7 @@ Licence texts in the image: `/licenses/XVincentX-Open103/LICENSE` and
 
 | Component | Version | Licence | Source |
 |-----------|---------|---------|--------|
-| riclolsen/go-iecp5 (packages cs103, cs101, asdu, clog) | v0.4.7, commit `fbe6719d9acc9b5d90eed3b9468e7937b8ed4711` | LGPL-3.0 by its LICENSE file; its README and the cs103 file headers say GPL-3.0 | https://github.com/riclolsen/go-iecp5 |
+| riclolsen/go-iecp5 (packages cs103, cs101, asdu, clog, secevent) | v0.5.0, commit `fce279b3c32d9d9399bf4db2bcff31e4c0762d43` | LGPL-3.0 by its LICENSE file; its README and the cs103 file headers say GPL-3.0 | https://github.com/riclolsen/go-iecp5 |
 | go.bug.st/serial, creack/goselect, golang.org/x/sys | as in `adapters/iec103/goiecp5/go.mod` | BSD-3-Clause | Go module proxy |
 | Adapter | this repository, `adapters/iec103/goiecp5/` | GPL-3.0-or-later | https://github.com/otfabric/iec60870-5-interop |
 

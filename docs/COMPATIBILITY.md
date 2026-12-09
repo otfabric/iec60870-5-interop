@@ -9,6 +9,19 @@ before it publishes the images of a version.
 
 Reproduce: `make images`, then `make documents` (or the commands per row).
 
+Repeated for v0.7.0 on 2026-12-09 (`make ci`, linux/arm64, `:dev` images)
+after the upstream bumps of issue #11 (digitalpetri `97e2c38`, ARIEC103
+v1.2.31-5-g41c4280, go-iecp5 v0.5.0, new base image digests): every smoke
+run and every cross-stack count is the same as in the sections below (IEC 101
+1064 pass and 45 unsupported unbalanced, 913 pass and 64 known-difference
+balanced; IEC 103 36 pass, 45 known-difference, 39 unsupported; IEC 104 3071
+pass, 44 known-difference, 583 unsupported; 0 fail), and `reports/` holds
+that run: 5857 pass, 0 fail, 667 unsupported, 153 known-difference; 13
+capability documents and 2590 client result documents, 0 schema errors. The
+versions named in the frame tables below are those of the runs that recorded
+the frames; the ARIEC103 entries of tests/iec103/known-bugs.tsv moved to
+v1.2.31-5-g41c4280 (documentation commits only) and still reproduce.
+
 `reports/results.json` is the full `make documents` run of contract 2.3
 (commit 834a191, 2026-11-11, linux/arm64, `:dev` images): 5857 pass, 0 fail,
 667 unsupported, 153 known-difference, 0 infra-error. The 13 capability
@@ -304,6 +317,14 @@ as their own bugs (7 each) and those of goiecp5 and vitusdong as vitusdong's
   against one deviating server.
 - vitusdong is not independent of ARIEC103 (its test oracle is a copy of the
   ArIEC103 simulator), which matters for the ariec103 → vitusdong pairing.
+- vitusdong is not a standard oracle for the general interrogation, commands,
+  identification, measurands, common address, generic services and the
+  disturbance list (server), nor for clock synchronization, generic services
+  and disturbance data (client): a pass or a failure against it there is no
+  evidence about IEC 60870-5-103 (issue #25; REFERENCE_STACKS.md,
+  "vitusdong is not a standard oracle", and `not_a_standard_oracle` in
+  versions.yaml). Its client's ASDU 6 carries FUN 0 instead of GLB (clause
+  7.3.2.1), which no case fails because the server takes any function type.
 - Measurands (ASDU 3/9 as class 2 data) and broadcast clock synchronization:
   no server has them in this run; generic services and disturbance data: see
   below.
