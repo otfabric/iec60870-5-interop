@@ -18,6 +18,28 @@ section per version, newest first, each ending with a `---` line.
 
 ---
 
+## v0.7.0
+
+**Date:** 2026-12-09
+**Previous release:** v0.6.1
+
+### Added
+
+- versions.yaml: `not_a_standard_oracle` on `iec103-vitusdong`, the procedures for which its server (general interrogation, general command, identification, measurands, common address, generic services, disturbance list) and its client (clock synchronization, generic services, disturbance list and transfer) answer or ask in ways of their own, not those of IEC 60870-5-103:1997. A pass or a failure against it there is evidence of interoperability with vitusdong only, not about the standard ([#25](https://github.com/otfabric/iec60870-5-interop/issues/25), reported by @MatthewReed303). docs/REFERENCE_STACKS.md, "vitusdong is not a standard oracle", gives the clause, what vitusdong does and the known bug of each, checked in the IEC 103 text and in vitusdong's source at the pinned commit. Two deviations not listed before: measurands as a raw 16-bit value instead of an MEA (clause 7.2.6.8), and generic reply code 7 (too many commands) for a write to a read-only entry, where clause 7.2.6.36 has 8. The common address is recorded as an interpretation: clause 7.2.4 does not say how a station treats another common address. Its client's clock synchronization with FUN 0 instead of GLB (clause 7.3.2.1) fails no case. The fixes of vitusdong/iec103-dotnet#10 (issue [#7](https://github.com/otfabric/iec60870-5-interop/issues/7)) are not released yet; the marking is lifted when a release with them is pinned.
+
+### Changed
+
+- Upstream pins ([#11](https://github.com/otfabric/iec60870-5-interop/issues/11)):
+  - `iec101-digitalpetri`: digitalpetri/iec60870 `97e2c38` (was `33e52b3`); dependency updates (Netty 4.1.141, Bouncy Castle 1.87) and test changes only, no change in the library's sources; SLF4J stays 2.0.20.
+  - `iec103-ariec103`: masarray/ARIEC103 `41c42800` (v1.2.31-5; was `ec08dd73`); documentation commits only. The known bugs move to the new version, their source lines unchanged.
+  - `iec103-goiecp5`: riclolsen/go-iecp5 v0.5.0 (was v0.4.7): security-event reporting (package `secevent`, GPL-3.0 like cs103, now in THIRD_PARTY_NOTICES.md), and a TCP server transport that turns away a second connection; the cs103 client the adapter drives sends the same frames.
+  - Base images by digest: `debian:trixie-slim`, `eclipse-temurin:25-jre-noble`, `golang:1.27.4-trixie`, `python:3.12-slim-bookworm`, and the tool image `python:3.12.16-slim`.
+- `scripts/test_check_versions.py`: the tool-image cases match the pinned digest by pattern, so a bump of the image no longer breaks them.
+
+`make ci` on linux/arm64: every smoke run and cross-stack count is unchanged (5857 pass, 0 fail, 667 unsupported, 153 known-difference over all four standards); `reports/` holds the run. go-iec60870-5's IEC 101 and IEC 103 interop suites (main) passed against the `:dev` images, with this version's known-bugs files: a consumer moving to v0.7.0 has to take the new files, because the ARIEC103 entries now name v1.2.31-5-g41c4280.
+
+---
+
 ## v0.6.1
 
 **Date:** 2026-12-04

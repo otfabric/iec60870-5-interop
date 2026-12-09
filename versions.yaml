@@ -19,7 +19,7 @@
 #         validated    smoke and the cross-stack run passed locally, results in
 #                      docs/COMPATIBILITY.md (and reports/ when kept)
 
-interop_version: "0.6.1"
+interop_version: "0.7.0"
 contract_version: "2.3"        # docs/CONTAINER_CONTRACT.md
 fixture_schema: "1.0"          # fixtures/schema/iec60870-5-fixture.schema.json, iec60870-5-102-fixture.schema.json, iec60870-5-103-fixture.schema.json
 
@@ -88,9 +88,9 @@ implementations:
     status: validated
     upstream: "digitalpetri/iec60870"
     repository: "https://github.com/digitalpetri/iec60870"
-    version: "33e52b3"           # no release (0.1.0-SNAPSHOT); head of main on 2026-11-11
-    revision: "33e52b360c0fa9bc6099eb0b0aa19eed1eff9ad0"
-    source_sha256: "b3fd96624dcb546470a3966cfbef3dd25a387ad25585d274f371c518103a9fe5"   # GitHub archive of the commit (recorded; the build fetches the commit with git and checks it)
+    version: "97e2c38"           # no release (0.1.0-SNAPSHOT); head of main on 2026-12-09
+    revision: "97e2c38ef76311a32d27ff5daf8a4249954859d6"
+    source_sha256: "db5248f4c60665a2e61cfd3c2085e2c888b2291ea174292031e8da3d9666fc79"   # GitHub archive of the commit (recorded; the build fetches the commit with git and checks it)
     license: "EPL-2.0"
     language: "Java"
     independent_engine: true
@@ -162,6 +162,16 @@ implementations:
       interrogation with cause 11 and a 12-octet ASDU 1, confirms commands
       with cause 11, identifies without COL (tests/iec103/known-bugs.tsv),
       and sends measurands as single raw ASDU 9 only, so it is given none.
+    # Not a standard oracle for the procedures below (issue #25): there its
+    # answers or requests are its own, not those of IEC 60870-5-103:1997, so a
+    # pass or a failure against it is evidence of interoperability with this
+    # implementation only, not about the standard. Not listed (and still
+    # evidence): the link layer, clock synchronization answered by its
+    # server, the GI termination with the scan number and the general
+    # commands its client sends. docs/REFERENCE_STACKS.md gives the clauses.
+    not_a_standard_oracle:
+      server: [general-interrogation, general-command, identification, measurands, common-address, generic-services, disturbance-list]
+      client: [clock-sync, generic-services, disturbance-list, disturbance-transfer]
 
   iec103-goiecp5:
     standard: iec103
@@ -169,9 +179,9 @@ implementations:
     upstream: "riclolsen/go-iecp5 (package cs103)"
     repository: "https://github.com/riclolsen/go-iecp5"
     module: "github.com/riclolsen/go-iecp5"
-    version: "v0.4.7"            # latest release
-    revision: "fbe6719d9acc9b5d90eed3b9468e7937b8ed4711"
-    module_sum: "h1:f0dLEXXLHSGEulL72hZGuBSWN5ElPSRcCi8jdZU9Szo="   # go.sum, verified at build (go mod verify)
+    version: "v0.5.0"            # latest release
+    revision: "fce279b3c32d9d9399bf4db2bcff31e4c0762d43"
+    module_sum: "h1:Z8UqOXBEBWh+sw7BbYkblS887tQGy9yFHbr85P+pL6s="   # go.sum, verified at build (go mod verify)
     license: "LGPL-3.0 (LICENSE file); GPL-3.0 (README, cs103 file headers)"
     language: "Go"
     independent_engine: true
@@ -190,9 +200,9 @@ implementations:
     status: validated
     upstream: "masarray/ARIEC103"
     repository: "https://github.com/masarray/ARIEC103"
-    version: "v1.2.31-3-gec08dd7"  # git describe of the pinned commit; Directory.Build.props says 1.3.0
-    revision: "ec08dd73991be646864aef55e6a5538b78129db8"
-    source_sha256: "0446ae3ca989accb70dfdebf6841aa0db462dcdfe294ed1b8834a47f8c21a119"   # GitHub archive of the commit (recorded; the build fetches the commit with git and checks it)
+    version: "v1.2.31-5-g41c4280"  # git describe of the pinned commit; Directory.Build.props says 1.3.0
+    revision: "41c42800edf77515ae8dbd83750185e50dfee42f"
+    source_sha256: "48436ac8b9b2573e128ef01ac72bd2872282d07d0fb8dbc8b70b4855171fe7d4"   # GitHub archive of the commit (recorded; the build fetches the commit with git and checks it)
     license: "Apache-2.0"
     language: "C#"
     independent_engine: true
@@ -354,23 +364,23 @@ tooling:
   # checks the Makefile and .github/workflows/ci.yml against these. The Python
   # packages of the validators are hash-pinned in scripts/requirements.txt.
   shellcheck: "koalaman/shellcheck:v0.11.0@sha256:61862eba1fcf09a484ebcc6feea46f1782532571a34ed51fedf90dd25f925a8d"
-  python: "library/python:3.12.16-slim@sha256:5e2bdb1b0d542d5039cffb8181c65930093949194a65c365dfb1b0fe13a4fa5b"
+  python: "library/python:3.12.16-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016"
   binfmt: "tonistiigi/binfmt:qemu-v10.2.3@sha256:400a4873b838d1b89194d982c45e5fb3cda4593fbfd7e08a02e76b03b21166f0"
   buildkit: "moby/buildkit:v0.34.2@sha256:c5f8862f52499773af85bc07695b2379ef08e8002352b0df2c4864c91d78dabe"
   govulncheck: "golang.org/x/vuln/cmd/govulncheck@v1.9.0"   # in ci.yml, with the Go of the golang base image
 
 base_images:
   # Python image of the IEC 102 adapter and of the scripted meter, recorded 2026-11-11.
-  python_3_12_slim_bookworm: "docker.io/library/python:3.12-slim-bookworm@sha256:935c3c5b12357a7e10caa9c1e6ca5692344d97cf229832ef584be2cec9fc03df"
+  python_3_12_slim_bookworm: "docker.io/library/python:3.12-slim-bookworm@sha256:44cf1793efa7c7a476bb0f2cff81443f4a072c90c1cb127e2924933daa3e8c64"
   # .NET 8 images of the IEC 103 adapters (mcr.microsoft.com), recorded 2026-11-11.
   dotnet_sdk_8_bookworm_slim: "mcr.microsoft.com/dotnet/sdk:8.0-bookworm-slim@sha256:1b955f179b02df4f0eb5fadedaa898cbe44d620a64aab52eec72c8e91d1355b5"
   dotnet_runtime_8_bookworm_slim: "mcr.microsoft.com/dotnet/runtime:8.0-bookworm-slim@sha256:21b0f8ba67bef2f121781d17a8e21956aeaa2d8da8e4b5db0da1ea8f91e2b6a1"
   # Digests recorded 2026-10-09 (iec104-interop); the Dockerfiles pin these by digest.
   # golang and debian are also the base images of own/go-iec60870-5/Dockerfile.
-  debian_trixie_slim: "docker.io/library/debian:trixie-slim@sha256:a29215f6a35e51e22adffa17f89e9d2ef06214e64a2bad10d765c46aea49f11f"
+  debian_trixie_slim: "docker.io/library/debian:trixie-slim@sha256:8aa5a7bf5a1955bddbe7d74fcdd0b91ab30e74362a8b73af672b0481b35b44a0"
   maven_3_9_temurin_25: "docker.io/library/maven:3.9-eclipse-temurin-25@sha256:93b8a14ea2f412782e4e842651273b4d903e35cc496284f178fbbe2d67d00976"
-  golang_1_27_4_trixie: "docker.io/library/golang:1.27.4-trixie@sha256:b54b2639de8c1bfe538ec5ffc45f29b1932235ac5f6d63c059853646677112d9"
-  temurin_25_jre_noble: "docker.io/library/eclipse-temurin:25-jre-noble@sha256:d9a39a23634650173f1e2bbc176227af9728587ecf0f4b62d53e9355cd7a19ab"
+  golang_1_27_4_trixie: "docker.io/library/golang:1.27.4-trixie@sha256:0265811751813d84b20ece57dc7af6c2f9832595c5e8dc3d138f05aca9f9bf28"
+  temurin_25_jre_noble: "docker.io/library/eclipse-temurin:25-jre-noble@sha256:22979b66470fe2b26bfe2716793388ddcc131cc6965772f1d0383c8154138fdd"
 
 images:
   iec101-lib60870: "ghcr.io/otfabric/iec60870-5-interop-iec101-lib60870"

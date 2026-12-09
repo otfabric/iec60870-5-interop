@@ -20,7 +20,7 @@
 #
 # shellcheck disable=SC2154  # ADAPTER, IMAGE, FIXTURES, caps come from smoke.sh
 
-METER_IMAGE="${METER_IMAGE:-${BASE_REGISTRY:-docker.io/library}/python:3.12-slim-bookworm@sha256:935c3c5b12357a7e10caa9c1e6ca5692344d97cf229832ef584be2cec9fc03df}"
+METER_IMAGE="${METER_IMAGE:-${BASE_REGISTRY:-docker.io/library}/python:3.12-slim-bookworm@sha256:44cf1793efa7c7a476bb0f2cff81443f4a072c90c1cb127e2924933daa3e8c64}"
 role() { jq -e --arg r "$1" '.roles[$r] == true' <<<"${caps}" >/dev/null 2>&1; }
 FX="${FIXTURES}/baseline/fixture.json"
 KEY=$(jq '.station.accessKey' "${FX}")
