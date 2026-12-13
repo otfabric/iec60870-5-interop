@@ -19,7 +19,7 @@
 #         validated    smoke and the cross-stack run passed locally, results in
 #                      docs/COMPATIBILITY.md (and reports/ when kept)
 
-interop_version: "0.7.1"
+interop_version: "0.8.0"
 contract_version: "2.3"        # docs/CONTAINER_CONTRACT.md
 fixture_schema: "1.0"          # fixtures/schema/iec60870-5-fixture.schema.json, iec60870-5-102-fixture.schema.json, iec60870-5-103-fixture.schema.json
 
@@ -327,6 +327,27 @@ implementations:
 # reference, not in a release or manifest.json, never pinned here. The
 # "Own stack (go-iec60870-5)" workflow builds it by hand from the latest
 # go-iec60870-5 release; own/go-iec60870-5/go.mod is only a starting point.
+codecs:
+  # Codecs without a station, checked against the frames of the stations
+  # above (docs/CODEC_CHECK.md, scripts/codec.sh). Built in CI for testing
+  # only; never published. scripts/check-versions.sh checks codec/<name>.
+  roboplc:
+    standards: [iec101, iec104]
+    status: experimental
+    upstream: "roboplc/iec60870-5"
+    repository: "https://github.com/roboplc/iec60870-5"
+    version: "ba53218"           # crate 0.2.1; no release tag; latest commit on 2026-12-13
+    revision: "ba53218f21b5bcd52e25c82748878490469698e0"
+    license: "Bohemia Automation License (free for testing and education)"
+    language: "Rust"
+    independent_engine: true
+    published: false
+    build: "codec/roboplc"     # Cargo.lock pins every crate; serde_json 1.0.157
+    note: >-
+      Telegram codec only (Telegram101, Telegram104): no link layer, no
+      station, no file transfer. Known differences in
+      tests/codec/known-differences.tsv.
+
 own_implementations:
   otfabric:
     upstream: "go-iec60870-5"
@@ -377,6 +398,8 @@ base_images:
   dotnet_runtime_8_bookworm_slim: "mcr.microsoft.com/dotnet/runtime:8.0-bookworm-slim@sha256:21b0f8ba67bef2f121781d17a8e21956aeaa2d8da8e4b5db0da1ea8f91e2b6a1"
   # Digests recorded 2026-10-09 (iec104-interop); the Dockerfiles pin these by digest.
   # golang and debian are also the base images of own/go-iec60870-5/Dockerfile.
+  # Rust image of codec/roboplc, recorded 2026-12-13 (rustc 1.100.1).
+  rust_1_100_slim_trixie: "docker.io/library/rust:1.100-slim-trixie@sha256:391b75c3f92c9be38199a8c5b93a4e05394f1b33e288aac99f327706f918a578"
   debian_trixie_slim: "docker.io/library/debian:trixie-slim@sha256:8aa5a7bf5a1955bddbe7d74fcdd0b91ab30e74362a8b73af672b0481b35b44a0"
   maven_3_9_temurin_25: "docker.io/library/maven:3.9-eclipse-temurin-25@sha256:93b8a14ea2f412782e4e842651273b4d903e35cc496284f178fbbe2d67d00976"
   golang_1_27_5_trixie: "docker.io/library/golang:1.27.5-trixie@sha256:0927a69e8e51ee2a7c8a9eebd81faf0dc9b363f3192a7e84f8c9b41635565f3c"

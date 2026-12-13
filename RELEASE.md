@@ -18,6 +18,25 @@ section per version, newest first, each ending with a `---` line.
 
 ---
 
+## v0.8.0
+
+**Date:** 2026-12-14
+**Previous release:** v0.7.1
+
+### Added
+
+- Codec check (docs/CODEC_CHECK.md): codecs without a station, checked ASDU by ASDU against the frames of the IEC 101 and IEC 104 stations. `scripts/frame-relay.py` records the frames of every cross-stack case; the codec decodes each ASDU the server sent and must agree with the reference client's document, and encodes the client's document and must produce the server's octets (day of week and summer-time bit of CP56Time2a excepted). Results go into results.json as `<standard>[.<link mode>].codec.<case>`; `tests/codec/known-differences.tsv` lists what a codec is known to get wrong (a known difference, never a pass; an entry that no longer shows fails the run). `make images-codec`, `make codec`, and a "Codec check" CI job (amd64).
+- First codec: [roboplc/iec60870-5](https://github.com/roboplc/iec60870-5) `ba53218f` (Rust, crate 0.2.1), through the MIT tool `codec/roboplc`. Under the Bohemia Automation License (free for testing and education), so the image is built in CI only and never published. Three known differences, each with the line of the pinned source:
+  - IEC 104 decoding reads the P/N and test bits of the cause of transmission swapped (IEC 60870-5-101:2003 7.2.3); IEC 101 decoding and both encoders are right.
+  - The test sequence counter of C_TS_TA_1 is decoded and encoded most significant octet first.
+  - The double command state is decoded from one bit of the DCO, not two: 3 decodes as 1, 2 as 0 (IEC 101 and 104).
+
+### Results
+
+`make codec` on 2026-12-13 (linux/arm64, `:dev` images), client lib60870, every station a server: 444 pass, 0 fail, 55 known-difference, 20 unsupported (file transfer, which roboplc does not model), 51 not-tested (cases without an ASDU to compare). IEC 104, five servers: 108 pass, 49 known-difference; IEC 101 unbalanced: 165 pass, 3 known-difference; balanced: 171 pass, 3 known-difference. The contract is unchanged (2.3); no published image changes.
+
+---
+
 ## v0.7.1
 
 **Date:** 2026-12-13

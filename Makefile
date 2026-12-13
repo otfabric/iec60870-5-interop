@@ -66,7 +66,7 @@ adapter_of = $(word 2,$(subst -, ,$(1)))
 export REGISTRY VERSION BASE_REGISTRY
 
 .PHONY: publish-arch publish-manifest digests help all ci validate documents lint images smoke smoke-iec101 smoke-iec102 smoke-iec103 smoke-iec104 \
-        interop interop-iec101 interop-iec103 interop-iec104 buildx buildx-setup publish capabilities clean FORCE
+        interop interop-iec101 interop-iec103 interop-iec104 images-codec codec codec-iec101 codec-iec104 buildx buildx-setup publish capabilities clean FORCE
 FORCE:
 
 help: ## Show this help
@@ -116,6 +116,16 @@ lint: ## Shellcheck the scripts (the installed shellcheck, or a container when t
 
 images: $(addprefix image-,$(IMAGES)) ## Build every adapter image for the host architecture
 
+# Codecs of the codec check (docs/CODEC_CHECK.md): built for the host only,
+# never published. Before image-%, which would take it for an adapter.
+image-codec-%: FORCE ## Build a codec image of the codec check, e.g. image-codec-roboplc
+	@echo "Building codec $* image ($(VERSION))..."
+	@$(RETRY) docker build \
+		--build-arg BASE_REGISTRY=$(BASE_REGISTRY) \
+		--tag $(call image,codec-$*):$(VERSION) \
+		--file codec/$*/Dockerfile \
+		.
+
 image-%: FORCE ## Build one image, e.g. image-iec101-lib60870
 	@echo "Building $* image ($(VERSION))..."
 	@$(RETRY) docker build \
@@ -154,6 +164,20 @@ interop-iec103: ## IEC 103 cross-stack self-test: every client against every ser
 
 interop-iec104: ## IEC 104 cross-stack self-test
 	@scripts/interop.sh iec104 $(IEC104_ADAPTERS)
+
+# The codec check (docs/CODEC_CHECK.md): the first adapter of a standard is
+# the client, every adapter a server. Needs image-codec-<codec> and images.
+CODECS ?= roboplc
+images-codec: $(addprefix image-codec-,$(CODECS)) $(addprefix image-iec101-,$(IEC101_ADAPTERS)) $(addprefix image-iec104-,$(IEC104_ADAPTERS)) ## Build what the codec check runs
+
+codec: codec-iec104 codec-iec101 ## Codec check of every codec against the IEC 101 and 104 stations
+
+codec-iec104: ## Codec check against the IEC 104 stations
+	@for c in $(CODECS); do CODEC=$$c scripts/codec.sh iec104 $(firstword $(IEC104_ADAPTERS)) $(IEC104_ADAPTERS) || exit 1; done
+
+codec-iec101: ## Codec check against the IEC 101 stations, once per link mode
+	@for c in $(CODECS); do for m in $(LINK_MODES); do \
+		CODEC=$$c LINK_MODE=$$m scripts/codec.sh iec101 $(firstword $(IEC101_ADAPTERS)) $(IEC101_ADAPTERS) || exit 1; done; done
 
 capabilities: ## Print the capability document of every image
 	@for i in $(IMAGES); do docker run --rm $(call image,$$i):$(VERSION) print-capabilities; done

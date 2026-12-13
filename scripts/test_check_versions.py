@@ -13,7 +13,7 @@ import unittest
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 # What scripts/check-versions.sh reads.
 BUILD_FILES = {"Dockerfile", "go.mod", "go.sum", "pom.xml", "requirements.txt", "build-requirements.txt",
-               "packages.lock.json"}
+               "packages.lock.json", "Cargo.toml", "main.rs"}
 
 
 def build_files_only(directory, names):
@@ -32,6 +32,11 @@ class CheckVersions(unittest.TestCase):
         shutil.copytree(os.path.join(ROOT, "scripts"), os.path.join(self.root, "scripts"),
                         ignore=shutil.ignore_patterns("__pycache__", "*.pyc"))
         shutil.copytree(os.path.join(ROOT, "adapters"), os.path.join(self.root, "adapters"), ignore=build_files_only)
+        shutil.copytree(os.path.join(ROOT, "codec"), os.path.join(self.root, "codec"), ignore=build_files_only)
+
+    def test_a_codec_revision_that_cargo_toml_does_not_pin_fails(self):
+        self.edit("codec/roboplc/Cargo.toml", 'rev = "ba53218f', 'rev = "ba53218e')
+        self.assertFails("codec roboplc: the Dockerfile, Cargo.toml and src/main.rs pin different revisions")
 
     def edit(self, path, old, new, count=1):
         path = os.path.join(self.root, path)

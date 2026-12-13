@@ -131,6 +131,20 @@ for pair in vitusdong:VITUSDONG ariec103:ARIEC103 open103:OPEN103; do
     [[ -f "adapters/iec103/${a}/packages.lock.json" ]] || { echo "FAIL iec103 ${a}: no packages.lock.json"; status=1; }
 done
 
+# ---- codecs (docs/CODEC_CHECK.md) ----
+cr=codec/roboplc
+need "codec roboplc rust"     "$(arg ${cr}/Dockerfile RUST_DIGEST)"
+need "codec roboplc debian"   "$(arg ${cr}/Dockerfile DEBIAN_DIGEST)"
+need "codec roboplc version"  "version: \"$(arg ${cr}/Dockerfile ROBOPLC_VERSION)\""
+need "codec roboplc revision" "$(arg ${cr}/Dockerfile ROBOPLC_SHA)"
+cr_docker=$(arg ${cr}/Dockerfile ROBOPLC_SHA)
+cr_cargo=$(sed -nE 's/^iec60870-5 = .*rev = "([0-9a-f]+)".*$/\1/p' ${cr}/Cargo.toml)
+cr_main=$(sed -nE 's/^const REVISION: &str = "([0-9a-f]+)";$/\1/p' ${cr}/src/main.rs)
+if [[ "$(printf "%s\n" "${cr_docker}" "${cr_cargo}" "${cr_main}" | sort -u | wc -l | tr -d " ")" != 1 ]]; then
+    echo "FAIL codec roboplc: the Dockerfile, Cargo.toml and src/main.rs pin different revisions"
+    status=1
+fi
+
 # ---- every implementation: published, and the hash of its source ----
 # impl <name> <field> [engine]: a field of implementations.<name>, or of its engine.
 impl() {

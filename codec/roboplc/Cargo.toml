@@ -1,0 +1,19 @@
+[package]
+name = "codec-roboplc"
+version = "0.0.0"
+edition = "2024"
+publish = false
+license = "MIT"
+description = "Codec-only check of roboplc/iec60870-5: frames to ASDU documents and back (docs/CODEC_CHECK.md)"
+
+[[bin]]
+name = "codec"
+path = "src/main.rs"
+
+[dependencies]
+# Pinned by commit: the repository has no release tag. Cargo.lock pins the rest.
+iec60870-5 = { git = "https://github.com/roboplc/iec60870-5.git", rev = "ba53218f21b5bcd52e25c82748878490469698e0" }
+serde_json = "=1.0.157"
+
+[profile.release]
+panic = "unwind"

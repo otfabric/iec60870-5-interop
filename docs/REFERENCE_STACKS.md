@@ -20,7 +20,8 @@ the reason.
 | mz-automation/lib60870.NET `4ad2923d` | GPL-3.0 | master + slave | serial, TCP | no: same vendor and design as lib60870-C |
 | dscsystems/rs-iec60870-5 Rust `8f3274e` | DSC Source-Available 1.0 | 101 primary/secondary, 103 master | serial, TCP | CI-built private peer only: licence forbids binary redistribution |
 | FreyrSCADA/IEC-60870-5-101 | proprietary eval SDK | | | no |
-| roboplc/iec60870-5, pascaldekloe/part5 (FT1.2 codec only), paopaol/QIEC60870, openmuc j60870 (104 only) | | | | no: not a 101 link layer, or licence |
+| [roboplc/iec60870-5](https://github.com/roboplc/iec60870-5) Rust, `ba53218f` (crate 0.2.1) | Bohemia Automation License (testing and education free) | telegram codec only (Telegram101 with configurable field sizes) | none | no station: not a 101 link layer. **Codec check** (docs/CODEC_CHECK.md, experimental): its ASDU decoding and encoding against the frames of the three stations; image built in CI only, never published (licence) |
+| pascaldekloe/part5 (FT1.2 codec only), paopaol/QIEC60870, openmuc j60870 (104 only) | | | | no: not a 101 link layer, or licence |
 
 Licence note (GPL-3.0 references): running lib60870 in CI is not
 distribution. A published image of a driver linked against it is conveying:
@@ -156,3 +157,11 @@ The references of otfabric/iec104-interop v0.6.0 (lib60870-C v2.4.1,
 OpenMUC j60870 1.8.0, wendy512/iec104 v1.0.4, cB-Sigma/iec60870 v0.3.0,
 pascaldekloe/part5 v0.3.0) are carried over as adapter sources; see
 ROADMAP.md.
+
+[roboplc/iec60870-5](https://github.com/roboplc/iec60870-5) (Rust,
+`ba53218f`, Bohemia Automation License) encodes and decodes IEC 104 APDUs
+(Telegram104: I, S and U formats) but has no station, no session and no
+timers, so it cannot be an adapter of the container contract. It is in the
+codec check instead (docs/CODEC_CHECK.md, experimental): its decoding and
+encoding of every ASDU of the cross-stack cases against the frames of the
+five stations. Assessed and run on 2026-12-13.
