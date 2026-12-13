@@ -9,6 +9,11 @@ before it publishes the images of a version.
 
 Reproduce: `make images`, then `make documents` (or the commands per row).
 
+Repeated for v0.7.1 on 2026-12-13 (`make ci`, linux/arm64, `:dev` images)
+after Go 1.27.5 and go-iecp5 v0.5.1 (issue #27): the same counts as v0.7.0
+below, 0 fail; `reports/` holds that run (5857 pass, 667 unsupported, 153
+known-difference, 0 schema errors).
+
 Repeated for v0.7.0 on 2026-12-09 (`make ci`, linux/arm64, `:dev` images)
 after the upstream bumps of issue #11 (digitalpetri `97e2c38`, ARIEC103
 v1.2.31-5-g41c4280, go-iecp5 v0.5.0, new base image digests): every smoke

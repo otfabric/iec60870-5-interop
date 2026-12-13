@@ -268,19 +268,24 @@ func testServer(t *testing.T, args ...string) (port int, out *syncBuffer, stop f
 	ctx, cancel := context.WithCancel(context.Background())
 	code := make(chan int, 1)
 	go func() { code <- runServer(ctx, o, out, os.Stderr) }()
+	// The ready file and the ready event are both written once the listener
+	// is up, in no order the contract fixes (docs/CONTAINER_CONTRACT.md), so
+	// wait for both within one deadline.
 	deadline := time.Now().Add(5 * time.Second)
+	var ev []map[string]any
 	for {
 		if _, err := os.Stat(o.readyFile); err == nil {
-			break
+			if ev = out.events(); len(ev) > 0 {
+				break
+			}
 		}
 		if time.Now().After(deadline) {
 			cancel()
-			t.Fatal("server not ready")
+			t.Fatalf("server not ready: first event %v", ev)
 		}
 		time.Sleep(10 * time.Millisecond)
 	}
-	ev := out.events()
-	if len(ev) == 0 || ev[0]["event"] != "ready" {
+	if ev[0]["event"] != "ready" {
 		t.Fatalf("first event %v", ev)
 	}
 	_, p, _ := net.SplitHostPort(ev[0]["address"].(string))

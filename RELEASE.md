@@ -18,6 +18,30 @@ section per version, newest first, each ending with a `---` line.
 
 ---
 
+## v0.7.1
+
+**Date:** 2026-12-13
+**Previous release:** v0.7.0
+
+### Changed
+
+- Go 1.27.5 (was 1.27.4): the `golang:1.27.5-trixie` base image by digest for the five Go adapters and `own/go-iec60870-5`, and the toolchain of the govulncheck CI job. govulncheck on Go 1.27.4 reports GO-2026-7038 (excessive memory use from unused JSON errors in `encoding/json`, fixed in 1.27.5), reached from `adapters/iec101/cbsigma`; the scheduled CI runs failed on it from 2026-12-11.
+- `iec103-goiecp5`: riclolsen/go-iecp5 v0.5.1 (was v0.5.0; [#27](https://github.com/otfabric/iec60870-5-interop/issues/27)): security-event session ids, dispatchers drained at shutdown, reconnect delays that can be interrupted, peer-cache expiry. The cs103 client sends the same frames.
+- `own/go-iec60870-5`: go-iec60870-5 v0.23.1 (was v0.23.0; no code change).
+- otfabric/engineering policy 1.11 (was 1.9): `.otfabric/policy.yaml`, the policy workflow (`otfabric-policy@v1.11.2`) and AGENTS.md. Policy 1.10 and 1.11 add no rule that applies to the interoperability profile; `otfabric-policy check` passes every static rule.
+
+### Fixed
+
+- Maven builds (`iec101-digitalpetri`, `iec104-openmuc`) retry a 429 or 503 from Maven Central up to 8 times, 15 s apart and honouring Retry-After (`MAVEN_ARGS`, Maven resolver 1.9.27), before `scripts/retry.sh` repeats the whole build. On 2026-12-10 Maven Central answered every one of the five attempts of a CI build with 429, the resolver's own 3 retries 5 s apart included.
+- `own/go-iec60870-5` tests: the IEC 102 test server waited for the ready file and then read the ready event at once, though the contract does not order the two (failed in CI on 2026-12-10: `first event []`); it now waits for both. The IEC 104 stray-station test sent on the group's second connection before the client had opened it (`index out of range`); it now waits for that connection. Each passes 20 and 40 runs in a row, and the module passes `go test -race -count=5`.
+- `scripts/test_check_versions.py`: the govulncheck Go version case matches the pinned version by pattern.
+
+### Results
+
+`make ci` on 2026-12-13 (linux/arm64, `:dev` images): every smoke run and every cross-stack count is the same as for v0.7.0 (IEC 101 1064 pass and 45 unsupported unbalanced, 913 pass and 64 known-difference balanced; IEC 103 36 pass, 45 known-difference, 39 unsupported; IEC 104 3071 pass, 44 known-difference, 583 unsupported; 0 fail). `reports/` holds that run: 5857 pass, 0 fail, 667 unsupported, 153 known-difference; 13 capability documents and 2590 client result documents, 0 schema errors.
+
+---
+
 ## v0.7.0
 
 **Date:** 2026-12-09
