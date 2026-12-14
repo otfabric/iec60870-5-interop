@@ -19,7 +19,7 @@
 #         validated    smoke and the cross-stack run passed locally, results in
 #                      docs/COMPATIBILITY.md (and reports/ when kept)
 
-interop_version: "0.7.0"
+interop_version: "0.7.1"
 contract_version: "2.3"        # docs/CONTAINER_CONTRACT.md
 fixture_schema: "1.0"          # fixtures/schema/iec60870-5-fixture.schema.json, iec60870-5-102-fixture.schema.json, iec60870-5-103-fixture.schema.json
 
@@ -179,9 +179,9 @@ implementations:
     upstream: "riclolsen/go-iecp5 (package cs103)"
     repository: "https://github.com/riclolsen/go-iecp5"
     module: "github.com/riclolsen/go-iecp5"
-    version: "v0.5.0"            # latest release
-    revision: "fce279b3c32d9d9399bf4db2bcff31e4c0762d43"
-    module_sum: "h1:Z8UqOXBEBWh+sw7BbYkblS887tQGy9yFHbr85P+pL6s="   # go.sum, verified at build (go mod verify)
+    version: "v0.5.1"            # latest release
+    revision: "165a3539534335107cfbb4427b36f3c4a7ee1885"
+    module_sum: "h1:+2etiC/AV19LLTXjmNpAO1EZUJVwufF9FEGAIOD12dk="   # go.sum, verified at build (go mod verify)
     license: "LGPL-3.0 (LICENSE file); GPL-3.0 (README, cs103 file headers)"
     language: "Go"
     independent_engine: true
@@ -379,7 +379,7 @@ base_images:
   # golang and debian are also the base images of own/go-iec60870-5/Dockerfile.
   debian_trixie_slim: "docker.io/library/debian:trixie-slim@sha256:8aa5a7bf5a1955bddbe7d74fcdd0b91ab30e74362a8b73af672b0481b35b44a0"
   maven_3_9_temurin_25: "docker.io/library/maven:3.9-eclipse-temurin-25@sha256:93b8a14ea2f412782e4e842651273b4d903e35cc496284f178fbbe2d67d00976"
-  golang_1_27_4_trixie: "docker.io/library/golang:1.27.4-trixie@sha256:0265811751813d84b20ece57dc7af6c2f9832595c5e8dc3d138f05aca9f9bf28"
+  golang_1_27_5_trixie: "docker.io/library/golang:1.27.5-trixie@sha256:0927a69e8e51ee2a7c8a9eebd81faf0dc9b363f3192a7e84f8c9b41635565f3c"
   temurin_25_jre_noble: "docker.io/library/eclipse-temurin:25-jre-noble@sha256:22979b66470fe2b26bfe2716793388ddcc131cc6965772f1d0383c8154138fdd"
 
 images:

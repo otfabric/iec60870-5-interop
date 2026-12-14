@@ -682,10 +682,25 @@ func (c *strayConn) asdu(t *testing.T, a *asdu.ASDU) {
 	c.vs++
 }
 
+// send sends a spontaneous ASDU on connection conn. The client opens the
+// connections of its group in no fixed order, so conn may not have been
+// accepted yet when another connection's frame triggers the send: wait for it.
 func (st *strayStation) send(t *testing.T, conn int) {
-	st.mu.Lock()
-	defer st.mu.Unlock()
-	st.conns[conn].asdu(t, asdu.New(asdu.CauseSpontaneous, 1, asdu.SinglePoint{IOA: 100, Value: true}))
+	deadline := time.Now().Add(2 * time.Second)
+	for {
+		st.mu.Lock()
+		if conn < len(st.conns) {
+			defer st.mu.Unlock()
+			st.conns[conn].asdu(t, asdu.New(asdu.CauseSpontaneous, 1, asdu.SinglePoint{IOA: 100, Value: true}))
+			return
+		}
+		st.mu.Unlock()
+		if time.Now().After(deadline) {
+			t.Errorf("connection %d was never opened", conn)
+			return
+		}
+		time.Sleep(5 * time.Millisecond)
+	}
 }
 
 func (st *strayStation) serve(t *testing.T, c *strayConn, index int) {
