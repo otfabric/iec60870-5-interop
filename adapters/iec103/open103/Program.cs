@@ -74,7 +74,7 @@ internal static class Program
         },
         ["roles"] = new Dictionary<string, object?> { ["server"] = false, ["client"] = true },
         ["features"] = ClientRunner.Features(gi: true, clockSync: true, command: true, ident: true, measurands: true, broadcast: false,
-            disturbanceData: true),
+            disturbanceData: true, commonAddress: false),
         ["pointTypes"] = Array.Empty<string>(), ["commandTypes"] = Array.Empty<string>(),
         ["asduTypes"] = new Dictionary<string, object?>
         {

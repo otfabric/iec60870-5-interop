@@ -1,6 +1,6 @@
 # Container contract
 
-Version: **2.3** (`contract_version` in [versions.yaml](../versions.yaml))
+Version: **2.4** (`contract_version` in [versions.yaml](../versions.yaml))
 
 Every adapter image exposes the same commands, flags, JSON documents and exit
 codes, for each standard of the IEC 60870-5 family it implements. Consumers
@@ -14,6 +14,7 @@ a reader of 1.3 documents reads 2.0 documents unchanged.
 
 | Version | Change |
 |---------|--------|
+| 2.4 | [IEC 103](#iec-103): capability documents of IEC 103 have the feature `unbalancedCommonAddress` (a client that cannot send a common address other than its link address declares it false and refuses an explicit `--common-address` that differs, with a usage error). Cases that send another common address need it |
 | 2.3 | [IEC 101](#field-sizes): the field sizes of a run are selectable and declared. Capability documents of IEC 101 have `linkAddressSizes`, `cotSizes`, `caSizes` and `ioaSizes` (the sizes the image takes; a size it does not list is a usage error) and the feature `unbalancedCommonAddress`; the server's `ready` event has `linkAddressSize`, `cotSize`, `caSize` and `ioaSize`; a run selects the sizes by giving the same link flags to server and client ([field sizes](#field-sizes)). The image `iec101-digitalpetri` (digitalpetri/iec60870). [IEC 103 generic services and disturbance data](#iec-103-generic-services-and-disturbance-data): the client operations `generic-read` (`--gin`, `--kod`), `generic-write` (`--gin`, `--kod`, `--type`, `--size`, `--value`), `disturbance-list` (`--fun`) and `disturbance-transfer` (`--fan`, `--fun`); `generic`, `disturbances` and `disturbance` in results; confirmations with causes 40 to 43; the features `genericServices`, `disturbanceList`, `disturbanceData` and `disturbanceDataServer`; `generic` and `disturbances` in the IEC 103 fixture. ASDU documents unchanged |
 | 2.2 | [IEC 102](#iec-102): unbalanced only, link address and common address of two octets by default (`--link-address-size`, `--ca-size`), `--profile standard\|ree` and `--access-key` (the REE session C_AC_NA_2 / C_FS_NA_2 around every operation, `session` in results, the error `login-refused`); the client operations `connect`, `read-totals` (`--kind`, `--record`, `--from`, `--to`, `--first`, `--last`), `read-time`, `read-product`, `set-time` (`--time`), `read-tariff` (`--register`, `--from`, `--to`); ASDU documents of IEC 102 (`record`, local times a and b with `su`, integrated totals with the quality octet, tariff records); confirmations with the causes 13..18; the server events of IEC 102; `linkAddressSizes`, `caSizes`, `profiles` and the IEC 102 features in capability documents; the IEC 102 fixture. The image `iec102-gisce` (client only) |
 | 2.1 | [IEC 103](#iec-103): unbalanced only, a one-octet link address, no information object addresses; the client operations `connect`, `interrogate` (`--scn`), `clock-sync` (`--broadcast`), `command` (`--fun`, `--inf`, `--dco`, `--rii`), `monitor`; ASDU documents of IEC 103 (`fun`, `inf`, `dpi`, `sin`, `time32`, `values`, ...), `asduTypes` and the IEC 103 features in capability documents; confirmations with causes 8, 20 and 21; server events of IEC 103. An image may be a client only (`roles.server` false): `server` is then a usage error |
@@ -246,7 +247,7 @@ The common address of the ASDU, also one octet, is normally the link address.
 |------|---------|---------|
 | `--link-mode M` | `unbalanced` | Only `unbalanced`; anything else is a usage error |
 | `--link-address N` | 1 | The station's link address, 0..254 |
-| `--common-address N` | 1 | Client: the common address of the requests, 0..255. Server: replaces the fixture's `station.commonAddress`, 0..254. An image whose library cannot use another common address than its link address says so with a usage error |
+| `--common-address N` | 1 | Client: the common address of the requests, 0..255. Server: replaces the fixture's `station.commonAddress`, 0..254. An image whose library cannot use another common address than its link address declares the feature `unbalancedCommonAddress` false (contract 2.4) and says so with a usage error when `--common-address` is given and differs |
 
 `--remote-link-address`, `--link-address-size`, `--cot-size`, `--ca-size`,
 `--ioa-size` and `--originator-address` do not exist for IEC 103 (fixed field

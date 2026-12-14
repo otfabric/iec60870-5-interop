@@ -534,7 +534,8 @@ public static class ClientRunner
 
     /// <summary>The features of a capability document, with the IEC 101/104 ones false.</summary>
     public static Dictionary<string, object?> Features(bool gi, bool clockSync, bool command, bool ident, bool measurands, bool broadcast,
-        bool generic = false, bool disturbanceList = false, bool disturbanceData = false, bool disturbanceDataServer = false) => new()
+        bool generic = false, bool disturbanceList = false, bool disturbanceData = false, bool disturbanceDataServer = false,
+        bool commonAddress = true) => new()
     {
         ["generalInterrogation"] = gi, ["groupInterrogation"] = false, ["counterInterrogation"] = false, ["read"] = false,
         ["clockSync"] = clockSync, ["testCommand"] = false, ["directCommands"] = command, ["selectBeforeOperate"] = false,
@@ -545,6 +546,7 @@ public static class ClientRunner
         ["fileUploadClient"] = false, ["fileDirectoryServer"] = false, ["fileDirectoryClient"] = false,
         ["redundancyServer"] = false, ["redundancyClient"] = false, ["secureAuthentication"] = false,
         ["unbalancedMode"] = true, ["balancedMode"] = false, ["distinctBalancedAddresses"] = false,
+        ["unbalancedCommonAddress"] = commonAddress,
         ["generalCommand"] = command, ["identification"] = ident, ["measurands"] = measurands,
         ["broadcastClockSync"] = broadcast, ["genericServices"] = generic, ["disturbanceList"] = disturbanceList,
         ["disturbanceData"] = disturbanceData, ["disturbanceDataServer"] = disturbanceDataServer,

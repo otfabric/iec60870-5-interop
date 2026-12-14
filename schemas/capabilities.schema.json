@@ -88,7 +88,10 @@
   "allOf": [
     {
       "if": { "properties": { "standard": { "const": "iec60870-5-103" } } },
-      "then": { "required": ["transport", "linkModes", "asduTypes"] }
+      "then": {
+        "required": ["transport", "linkModes", "asduTypes"],
+        "properties": { "features": { "required": ["unbalancedCommonAddress"] } }
+      }
     },
     {
       "if": { "properties": { "standard": { "const": "iec60870-5-101" } } },

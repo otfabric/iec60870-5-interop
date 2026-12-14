@@ -272,6 +272,7 @@ IEC 101/104 features not in the table are false.
 | `roles` | | server, client | client | client | client |
 | `generalInterrogation` | ASDU 7 / 8 | yes | yes | yes | yes |
 | `clockSync` | ASDU 6, addressed | yes | yes | yes ¹ | yes ² |
+| `unbalancedCommonAddress` | Client (contract 2.4): a request may carry a common address other than `--link-address`, such as the global address 255 | yes | yes | yes | no (IEC8705103Manager is made with one address, which its requests carry as the common address) |
 | `directCommands`, `generalCommand` | ASDU 20 and its confirmation | yes ³ | yes | yes ⁴ | yes ⁵ |
 | `identification` | ASDU 5 after the reset of the communication unit | yes ⁶ | yes | yes | yes |
 | `measurands` | Server: the fixture's measurands as class 2 data. Client: ASDU 3 and 9 | no ⁷ | yes | yes | yes |

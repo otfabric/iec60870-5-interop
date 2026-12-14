@@ -111,6 +111,16 @@ for server in ${SERVERS[@]+"${SERVERS[@]}"}; do
         value_check values.set-time-event "${client}" "${server}" "set-time" \
             "$(docker logs "${name}" 2>/dev/null | jq -c 'select(.event == "set-time") | .time' 2>/dev/null)" \
             '"2026-02-03T04:05:06.789"' "the station's set-time event has the time sent"
+        # A summer time: the SU bit that was set is the one read back. Which SU
+        # a client sends for a time is its own choice; the station's event says.
+        doc=$(run_client "${client}" set-time --time 2026-07-01T12:00:00.000 "${REE[@]}" --host "${name}")
+        keep "iec102-values-set-time-summer-${client}->${server}" "${doc}"
+        after=$(run_client "${client}" read-time --host "${name}")
+        keep "iec102-values-set-time-summer-read-${client}->${server}" "${after}"
+        value_check values.set-time-su-read-back "${client}" "${server}" "set-time" \
+            "$(jq -c '[.asdus[] | select(.typeId == 72 and .cot == 5) | .objects[] | {time, su}]' <<<"${after}" 2>/dev/null)" \
+            "$(docker logs "${name}" 2>/dev/null | jq -c 'select(.event == "set-time") | {time, su}' 2>/dev/null | tail -1 | jq -c '[.]' 2>/dev/null)" \
+            "a later read-time reads the summer time and the SU bit that were set"
         stop_server "${name}"
     done
 done

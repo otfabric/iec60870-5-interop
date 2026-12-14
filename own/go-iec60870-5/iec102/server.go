@@ -35,11 +35,11 @@ type station struct {
 	store  *server.Store
 
 	mu    sync.Mutex
-	clock time.Time // stands still until set-time
+	clock iec102.TimeB // stands still until set-time; SU and IV as last set
 }
 
 func newStation(fx *fixture, o linkOpts) *station {
-	st := &station{fx: fx, ca: fx.Station.CommonAddress, store: server.NewStore(), clock: fx.clock()}
+	st := &station{fx: fx, ca: fx.Station.CommonAddress, store: server.NewStore(), clock: iec102.TimeBOf(fx.clock(), time.UTC)}
 	if o.caGiven {
 		st.ca = o.ca
 	}
@@ -66,22 +66,18 @@ func mustTimeA(s string) iec102.TimeA {
 	return iec102.TimeAOf(t, time.UTC)
 }
 
-func (st *station) now() time.Time {
+func (st *station) now() iec102.TimeB {
 	st.mu.Lock()
 	defer st.mu.Unlock()
 	return st.clock
 }
 
-// setTime sets the clock to the wall-clock fields of a C_CS_TA_2. The
-// library's server keeps the clock as a time.Time in the station's location
-// (UTC): the SU bit of the time set is not kept, and M_TI_TA_2 reports SU 0.
+// setTime sets the clock to the time b of a C_CS_TA_2 as it is, SU and IV
+// included: the server answers C_TI_NA_2 with it (Config.SystemTime), so a
+// read-time reads the flags last set, as the fixture's station does.
 func (st *station) setTime(t iec102.TimeB) {
-	tt, ok := t.Time(time.UTC)
-	if !ok {
-		return
-	}
 	st.mu.Lock()
-	st.clock = tt
+	st.clock = t
 	st.mu.Unlock()
 }
 
@@ -173,7 +169,7 @@ func (st *station) config(o linkOpts, ev *events) server.Config {
 		Params:       st.params,
 		ProductSpec:  iec102.ProductSpec{Standard: p.Standard, Manufacturer: p.Manufacturer, Product: p.Product},
 		Store:        st.store,
-		Clock:        st.now,
+		SystemTime:   st.now,
 		Handler:      &ree.Session{Key: st.fx.Station.AccessKey, OnSetTime: st.setTime, Next: st},
 	}
 	cfg.Link.OnFrame = ev.onFrame
