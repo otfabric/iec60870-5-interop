@@ -238,13 +238,15 @@ static bool clockSyncHandler(void* parameter, IMasterConnection connection, CS10
 {
     (void)parameter;
     (void)connection;
-    (void)asdu;
     char buf[40];
     formatTime(CP56Time2a_toMsTimestamp(newTime), buf, sizeof(buf));
     cJSON* e = event("clock-sync");
     cJSON_AddStringToObject(e, "time", buf);
     emitJson(e);
-    return true; /* lib60870 sends the activation confirmation */
+    /* lib60870 sends the activation confirmation with this ASDU: a
+     * broadcast request is answered with the station's own address. */
+    CS101_ASDU_setCA(asdu, fx.commonAddress);
+    return true;
 }
 
 /* Decodes the command object of asdu. Returns false when the value is one

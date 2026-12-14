@@ -110,7 +110,7 @@ case.read-ioa-200	ro	0	ok=true error=- conf= term=false asdus=M_ME_NA_1/5	-	read
 case.read-ioa-210	ro	0	ok=true error=- conf= term=false asdus=M_ME_NB_1/5	-	read --ioa 210
 case.read-ioa-500	ro	1	ok=false error=negative-confirmation conf=47n term=false asdus=C_RD_NA_1/47	-	read --ioa 500
 case.command-type-c-sc-na-1-ioa-501-value-true	ro	1	ok=false error=negative-confirmation conf=47n term=false asdus=C_SC_NA_1/47	-	command --type C_SC_NA_1 --ioa 501 --value true
-case.command-type-c-se-nc-1-ioa-503-value-1	ro	1	ok=false error=negative-confirmation conf=47n term=false asdus=C_SE_NC_1/47	-	command --type C_SE_NC_1 --ioa 503 --value 1
+case.command-type-c-se-nc-1-ioa-503-value-1-5	ro	1	ok=false error=negative-confirmation conf=47n term=false asdus=C_SE_NC_1/47	-	command --type C_SE_NC_1 --ioa 503 --value 1.5
 case.command-type-c-rc-na-1-ioa-505-value-0	ro	1	ok=false error=negative-confirmation conf=7n term=false asdus=C_RC_NA_1/7	-	command --type C_RC_NA_1 --ioa 505 --value 0
 case.command-type-c-rc-na-1-ioa-505-value-3	ro	1	ok=false error=negative-confirmation conf=7n term=false asdus=C_RC_NA_1/7	-	command --type C_RC_NA_1 --ioa 505 --value 3
 case.command-type-c-dc-na-1-ioa-501-value-0	ro	1	ok=false error=negative-confirmation conf=7n term=false asdus=C_DC_NA_1/7	-	command --type C_DC_NA_1 --ioa 501 --value 0
@@ -118,7 +118,7 @@ case.command-type-c-sc-na-1-ioa-500-value-true-common-address-7	ro	1	ok=false er
 case.command-type-c-rc-na-1-ioa-505-value-2-mode-sbo	rw	0	ok=true error=- conf=7,7 term=true asdus=C_RC_NA_1/7,C_RC_NA_1/7,M_ST_TB_1/11,C_RC_NA_1/10	-	command --type C_RC_NA_1 --ioa 505 --value 2 --mode sbo
 case.command-type-c-se-na-1-ioa-503-value-100-mode-sbo	rw	0	ok=true error=- conf=7,7 term=true asdus=C_SE_NA_1/7,C_SE_NA_1/7,M_ME_TD_1/11,C_SE_NA_1/10	-	command --type C_SE_NA_1 --ioa 503 --value 100 --mode sbo
 case.command-type-c-se-nb-1-ioa-504-value-7-mode-sbo	rw	0	ok=true error=- conf=7,7 term=true asdus=C_SE_NB_1/7,C_SE_NB_1/7,M_ME_TE_1/11,C_SE_NB_1/10	-	command --type C_SE_NB_1 --ioa 504 --value 7 --mode sbo
-case.command-type-c-se-nc-1-ioa-502-value-1-mode-cancel	rw	0	ok=true error=- conf=7,9 term=false asdus=C_SE_NC_1/7,C_SE_NC_1/9	-	command --type C_SE_NC_1 --ioa 502 --value 1 --mode cancel
+case.command-type-c-se-nc-1-ioa-502-value-49-5-mode-cancel	rw	0	ok=true error=- conf=7,9 term=false asdus=C_SE_NC_1/7,C_SE_NC_1/9	-	command --type C_SE_NC_1 --ioa 502 --value 49.5 --mode cancel
 case.command-type-c-se-nb-1-ioa-504-value-100-qualifier-1	rw	0	ok=true error=- conf=7 term=true asdus=C_SE_NB_1/7,M_ME_TE_1/11,C_SE_NB_1/10	-	command --type C_SE_NB_1 --ioa 504 --value 100 --qualifier 1
 case.counter-interrogate-common-address-255	ro	0	ok=true error=- conf=7 term=true asdus=C_CI_NA_1/7,M_IT_NA_1/37,C_CI_NA_1/10	-	counter-interrogate --common-address 255
 case.counter-interrogate-qcc-1	ro	1	ok=false error=negative-confirmation conf=7n term=false asdus=C_CI_NA_1/7	-	counter-interrogate --qcc 1
