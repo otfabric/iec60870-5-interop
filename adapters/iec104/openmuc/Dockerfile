@@ -20,11 +20,16 @@ ARG JRE_DIGEST=sha256:22979b66470fe2b26bfe2716793388ddcc131cc6965772f1d0383c8154
 # ---------------------------------------------------------------------------
 FROM ${BASE_REGISTRY}/maven:3.9-eclipse-temurin-25@${MAVEN_DIGEST} AS build
 
-# Maven Central answers a busy CI runner with 429 Too Many Requests (it did
-# for every attempt of a build on 2026-12-10). Maven 3.9.16 (resolver
-# 1.9.27) retries 429 and 503 three times, 5 s apart, by default; give it
-# more and longer waits, honouring Retry-After, before scripts/retry.sh
-# repeats the whole build. MAVEN_ARGS is read by every mvn call below.
+# Maven Central answers a busy CI runner with 429 Too Many Requests, at
+# times for over an hour (2026-12-10, 2026-12-14). Its artifacts come from
+# MAVEN_MIRROR instead, by default Google's mirror of Maven Central
+# (adapters/maven-settings.xml). Maven 3.9.16 (resolver 1.9.27) retries 429
+# and 503 three times, 5 s apart, by default; give it more and longer waits,
+# honouring Retry-After, before scripts/retry.sh repeats the whole build.
+# MAVEN_ARGS is read by every mvn call below.
+ARG MAVEN_MIRROR=https://maven-central.storage-download.googleapis.com/maven2
+ENV MAVEN_MIRROR=${MAVEN_MIRROR}
+COPY adapters/maven-settings.xml /root/.m2/settings.xml
 ENV MAVEN_ARGS="-Daether.connector.http.retryHandler.count=8 -Daether.connector.http.retryHandler.interval=15000 -Daether.connector.http.retryHandler.intervalMax=120000"
 
 # The release pin. "make candidate-openmuc" overrides it to try another
