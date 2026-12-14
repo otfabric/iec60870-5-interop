@@ -65,8 +65,14 @@ Known differences of roboplc `ba53218` (tests/codec/known-differences.tsv):
 | `roboplc-c-ts-ta-1-tsc-byte-order` | TSC of C_TS_TA_1 read and written big-endian ([datatype.rs#L2579-L2588](https://github.com/roboplc/iec60870-5/blob/ba53218f21b5bcd52e25c82748878490469698e0/src/types/datatype.rs#L2579-L2588)); every station and the client put the low octet first, as for every other fixed-size value | IEC 104, every server |
 | `roboplc-dco-dcs-one-bit` | DCO decoded with `value & 0b1` for the two-bit DCS ([datatype.rs#L1641](https://github.com/roboplc/iec60870-5/blob/ba53218f21b5bcd52e25c82748878490469698e0/src/types/datatype.rs#L1641)); C_DC_NA_1 with DCS 3 decodes as 1 | IEC 101 and 104, every server |
 
-No upstream issue is filed yet (AGENTS.md hard rule 7: the maintainer files
-them).
+Filed upstream by the maintainer, each with a fix:
+[roboplc/iec60870-5#2](https://github.com/roboplc/iec60870-5/issues/2)
+(cause of transmission, fix [#5](https://github.com/roboplc/iec60870-5/pull/5)),
+[#3](https://github.com/roboplc/iec60870-5/issues/3) (TSC, fix
+[#6](https://github.com/roboplc/iec60870-5/pull/6)) and
+[#4](https://github.com/roboplc/iec60870-5/issues/4) (DCO, fix
+[#7](https://github.com/roboplc/iec60870-5/pull/7)). Tracked in
+[#30](https://github.com/otfabric/iec60870-5-interop/issues/30).
 
 ## IEC 60870-5-101
 
