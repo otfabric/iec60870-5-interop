@@ -137,12 +137,16 @@ public static class ClientRunner
 
         var host = a.Str("--host");
         var port = a.Range("--port", 2401, 1, 65535);
+        var caGiven = a.Has("--common-address");
         var ca = a.Range("--common-address", 1, 0, 255);
         var timeoutMs = a.Range("--timeout-ms", 5000, 1, 3600000);
         var connectMs = a.Range("--connect-timeout-ms", 5000, 1, 3600000);
         var collectMs = a.Range("--collect-ms", 0, 0, 3600000);
         var linkAddress = a.Link();
-        if (ca != linkAddress && unsupported("common-address") is string noCa)
+        // Only an explicit --common-address: by default the station's link
+        // address stands for its common address too (a link address other
+        // than 1 tests the link start-up, not the common address).
+        if (caGiven && ca != linkAddress && unsupported("common-address") is string noCa)
         {
             throw new UsageException("--common-address other than the link address: " + noCa);
         }
