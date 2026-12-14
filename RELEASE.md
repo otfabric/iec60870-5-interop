@@ -18,6 +18,24 @@ section per version, newest first, each ending with a `---` line.
 
 ---
 
+## v0.8.1
+
+**Date:** 2026-12-14
+**Previous release:** v0.8.0
+
+### Fixed
+
+- Maven builds (`iec101-digitalpetri`, `iec104-openmuc`) fetch Maven Central through a mirror (#32): `adapters/maven-settings.xml` mirrors `central` to the build argument `MAVEN_MIRROR`, by default Google's mirror of Maven Central (`https://maven-central.storage-download.googleapis.com/maven2`), as base images come from `mirror.gcr.io`. On 2026-12-14 Maven Central answered every request of two consecutive CI builds with 429 for over an hour, past the resolver retries of v0.7.1, and the amd64 job ran into its timeout. Dependencies stay pinned by version and checksum-verified; the retries stay. The jars in the images are the same.
+
+### Changed
+
+- Codec check: the waivers of `tests/codec/known-differences.tsv` link the upstream issues [roboplc/iec60870-5#2](https://github.com/roboplc/iec60870-5/issues/2), [#3](https://github.com/roboplc/iec60870-5/issues/3) and [#4](https://github.com/roboplc/iec60870-5/issues/4) (fixes proposed in #5, #6 and #7) in place of the lines of the pinned source; docs/COMPATIBILITY.md links them, tracked in #30 (#31). No waiver, pattern or result changes.
+
+### Results
+
+CI on the commits of #32 and #31 (linux/amd64 and linux/arm64, `:dev` images): every smoke run, every cross-stack run and the codec check pass. `make smoke-iec104-openmuc` (55 pass) and `make smoke-iec101-digitalpetri` in both link modes (48 pass each) on images built `--no-cache` through the mirror. The contract is unchanged (2.3).
+
+---
 ## v0.8.0
 
 **Date:** 2026-12-14
