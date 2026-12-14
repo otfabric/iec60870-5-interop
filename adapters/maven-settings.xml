@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Maven settings of the Java adapter builds (iec101/digitalpetri and
+  iec104/openmuc), copied to /root/.m2/settings.xml of their build stage.
+
+  Maven Central answers GitHub's runners with 429 Too Many Requests for
+  long stretches: on 2026-12-14 every request of two consecutive builds was
+  refused for over an hour, past every retry. Requests for Maven Central go
+  to the mirror in MAVEN_MIRROR instead (the Dockerfile ARG of that name;
+  by default Google's mirror of Maven Central), as base images come from
+  mirror.gcr.io. Every dependency is pinned by version in a pom.xml and
+  Maven checks each artifact's checksum, so the mirror serves the same
+  artifacts. Only "central" is mirrored; any other repository a pom
+  declares is used as it is.
+-->
+<settings xmlns="http://maven.apache.org/SETTINGS/1.2.0"
+          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+          xsi:schemaLocation="http://maven.apache.org/SETTINGS/1.2.0 https://maven.apache.org/xsd/settings-1.2.0.xsd">
+  <mirrors>
+    <mirror>
+      <id>central-mirror</id>
+      <name>Mirror of Maven Central</name>
+      <url>${env.MAVEN_MIRROR}</url>
+      <mirrorOf>central</mirrorOf>
+    </mirror>
+  </mirrors>
+</settings>
