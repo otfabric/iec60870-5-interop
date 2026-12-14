@@ -23,7 +23,7 @@ This repository follows **otfabric/engineering policy 1.11**, profile **interope
 
 ## Hard rules
 
-1. Nothing in `adapters/`, `fixtures/`, `scripts/`, `schemas/`, `tests/`, `Makefile` or `compose.yaml` imports or names a library under test (go-iec60870-5, go-iec104). The only exception is `own/go-iec60870-5/` and `.github/workflows/own-go-iec60870-5.yml`, the own-stack images (ADR-0012, own/go-iec60870-5/README.md). CI greps for it.
+1. Nothing in `adapters/`, `codec/`, `fixtures/`, `scripts/`, `schemas/`, `tests/`, `Makefile` or `compose.yaml` imports or names a library under test (go-iec60870-5, go-iec104). The only exception is `own/go-iec60870-5/` and `.github/workflows/own-go-iec60870-5.yml`, the own-stack images (ADR-0012, own/go-iec60870-5/README.md). CI greps for it.
 2. Nothing floats: upstream sources and base images stay pinned, and versions.yaml mirrors the pins. `make validate` must pass.
 3. Skips and known differences are never counted as passes. `validated` in versions.yaml only with smoke and cross-stack runs that passed and are recorded in docs/COMPATIBILITY.md.
 4. An adapter answers an unsupported operation or flag with exit 2, never with a fake success.

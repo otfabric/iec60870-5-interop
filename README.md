@@ -70,6 +70,7 @@ versions and `manifest.json` does not list it: see
 | Self-test results, exact counts | [docs/COMPATIBILITY.md](docs/COMPATIBILITY.md) |
 | How the harness is tested, locally and in CI | [TESTING.md](TESTING.md) |
 | Candidate reference stacks per standard | [docs/REFERENCE_STACKS.md](docs/REFERENCE_STACKS.md) |
+| Codec check: codecs without a station (roboplc/iec60870-5) against the stations' frames | [docs/CODEC_CHECK.md](docs/CODEC_CHECK.md) |
 | What comes next | [docs/ROADMAP.md](docs/ROADMAP.md) |
 | Pins | [versions.yaml](versions.yaml) |
 | Licences | [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) |
@@ -85,6 +86,9 @@ schemas/                       capability, client result and interop-result-v1 s
 scripts/                       smoke.sh, interop.sh <standard> ..., results writer, validators
 tests/<standard>/              cases.tsv, known-bugs.tsv (IEC 104 also feature- and secure-cases;
                                IEC 102 the scripted meter meter.py, test-only)
+tests/codec/                   known-differences.tsv of the codec check
+codec/<codec>/                 tools around codecs without a station, for the codec check (MIT;
+                               built in CI, never published; docs/CODEC_CHECK.md)
 own/go-iec60870-5/             OT Fabric's own stack (MIT, ADR-0012), not a reference: own/go-iec60870-5/README.md
 reports/                       interop-result-v1 results.json and the documents of the last kept run
 ```

@@ -22,6 +22,7 @@ next to the licence texts.
 | `adapters/iec103/goiecp5/` (links riclolsen/go-iecp5) | GPL-3.0-or-later |
 | `adapters/iec102/gisce/` (imports gisce/iec870ree, AGPL-3.0) | GPL-3.0-or-later |
 | `own/go-iec60870-5/` (links otfabric/go-iec60870-5, MIT; ADR-0012) | MIT |
+| `codec/roboplc/` (a tool around roboplc/iec60870-5; docs/CODEC_CHECK.md) | MIT; the library it builds against is under the Bohemia Automation License, see below |
 | The published reference images | GPL-3.0 (they contain the libraries below); `iec102-gisce` GPL-3.0-or-later and AGPL-3.0; `iec101-digitalpetri` EPL-2.0 |
 
 The lib60870 and openmuc adapter programs are derivative works of GPL-3.0
@@ -34,6 +35,18 @@ under the same licence as the other two so that one licence covers
 `SPDX-License-Identifier: GPL-3.0-or-later`. Nothing in this repository is
 linked into a consumer: a library that tests against the images talks to them
 over TCP and reads their output, and is not affected by their licence.
+
+## Codec check image `iec60870-5-interop-codec-roboplc` (not distributed)
+
+`codec/roboplc/` builds against roboplc/iec60870-5 (commit
+`ba53218f21b5bcd52e25c82748878490469698e0`, crate 0.2.1), unmodified, under
+the Bohemia Automation License, which allows use for testing and education
+and requires a purchased licence for modification, commercial or production
+use. The image is built in CI for testing only and is never published,
+released or otherwise distributed, so nothing of roboplc/iec60870-5 is
+redistributed by this repository and no copy of its licence is kept in
+`licenses/`; the image carries it in `/licenses`. Its Rust crates are pinned
+by `codec/roboplc/Cargo.lock`.
 
 ## Image `iec60870-5-interop-iec104-lib60870`
 

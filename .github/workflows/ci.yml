@@ -46,11 +46,12 @@ jobs:
       - name: Shellcheck
         run: make lint
       - name: No reference to a library under test
-        # AGENTS.md hard rule 1: adapters, fixtures, scripts, schemas and tests
-        # must not know any consumer (go-iec60870-5, go-iec104). Documentation
-        # may name consumers as examples. own/ (ADR-0012) is the one exception.
+        # AGENTS.md hard rule 1: adapters, codecs, fixtures, scripts, schemas
+        # and tests must not know any consumer (go-iec60870-5, go-iec104).
+        # Documentation may name consumers as examples. own/ (ADR-0012) is the
+        # one exception.
         run: |
-          if grep -rInE 'go-iec60870|go-iec104|otfabric/go-' adapters fixtures schemas scripts tests Makefile compose.yaml; then
+          if grep -rInE 'go-iec60870|go-iec104|otfabric/go-' adapters codec fixtures schemas scripts tests Makefile compose.yaml; then
             echo "::error::consumer-specific reference found"; exit 1
           fi
 
@@ -148,5 +149,31 @@ jobs:
         uses: actions/upload-artifact@v7
         with:
           name: selftest-documents-${{ matrix.arch }}
+          path: reports/
+          if-no-files-found: ignore
+
+  # The codec check (docs/CODEC_CHECK.md): codecs without a station against
+  # the frames of the IEC 101 and 104 stations. amd64 only: it checks the
+  # codec's reading of ASDUs, which the architecture does not change. The
+  # codec images are built here for testing and never published.
+  codec:
+    name: Codec check
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    needs: validate
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Build images
+        run: make images-codec
+
+      - name: Codec check
+        run: REPORT_DIR=reports/codec make codec
+
+      - name: Upload frames and results
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: codec-check
           path: reports/
           if-no-files-found: ignore

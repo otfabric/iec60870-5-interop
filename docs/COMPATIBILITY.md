@@ -38,6 +38,36 @@ IEC 101 cross-stack runs were repeated on the changed image: 48 + 48 smoke,
 1064 pass and 45 unsupported unbalanced, 913 pass and 64 known-difference
 balanced, 0 fail.
 
+## Codec check
+
+docs/CODEC_CHECK.md. `make codec` on 2026-12-13 (linux/arm64, `:dev`
+images), codec roboplc/iec60870-5 `ba53218f`, client lib60870, every station
+of the standard a server:
+
+| Run | pass | known-difference | unsupported | not-tested | fail |
+|---|---|---|---|---|---|
+| IEC 104, servers lib60870, openmuc, wendy512, cbsigma, part5 | 108 | 49 | 20 | 18 | 0 |
+| IEC 101 unbalanced, servers lib60870, cbsigma, digitalpetri | 165 | 3 | 0 | 15 | 0 |
+| IEC 101 balanced, same servers | 171 | 3 | 0 | 18 | 0 |
+
+Unsupported: the file transfer cases (types 120 to 127, not in roboplc).
+Not-tested: cases that carry no ASDU the client reports (connect, monitor).
+Every ASDU type of the cases outside file transfer was compared both ways,
+29 types in IEC 104 (single, double and step points, bitstrings, the three
+measured values, totals, with and without CP56Time2a; every command type,
+interrogations, read, clock synchronisation, test command and reset).
+
+Known differences of roboplc `ba53218` (tests/codec/known-differences.tsv):
+
+| Waiver | What | Shows in |
+|---|---|---|
+| `roboplc-iec104-cot-pn-test-swapped` | Telegram104 decodes P/N from bit 8 and T from bit 7 of the cause of transmission ([telegram104.rs#L539-L540](https://github.com/roboplc/iec60870-5/blob/ba53218f21b5bcd52e25c82748878490469698e0/src/telegram104.rs#L539-L540)); IEC 60870-5-101:2003 7.2.3 has T in bit 8, P/N in bit 7. Every negative confirmation decodes as positive with the test bit set. | IEC 104, every server |
+| `roboplc-c-ts-ta-1-tsc-byte-order` | TSC of C_TS_TA_1 read and written big-endian ([datatype.rs#L2579-L2588](https://github.com/roboplc/iec60870-5/blob/ba53218f21b5bcd52e25c82748878490469698e0/src/types/datatype.rs#L2579-L2588)); every station and the client put the low octet first, as for every other fixed-size value | IEC 104, every server |
+| `roboplc-dco-dcs-one-bit` | DCO decoded with `value & 0b1` for the two-bit DCS ([datatype.rs#L1641](https://github.com/roboplc/iec60870-5/blob/ba53218f21b5bcd52e25c82748878490469698e0/src/types/datatype.rs#L1641)); C_DC_NA_1 with DCS 3 decodes as 1 | IEC 101 and 104, every server |
+
+No upstream issue is filed yet (AGENTS.md hard rule 7: the maintainer files
+them).
+
 ## IEC 60870-5-101
 
 ### Contract 2.3: three stacks, field sizes (2026-11-11)
