@@ -142,6 +142,10 @@ public static class ClientRunner
         var connectMs = a.Range("--connect-timeout-ms", 5000, 1, 3600000);
         var collectMs = a.Range("--collect-ms", 0, 0, 3600000);
         var linkAddress = a.Link();
+        if (ca != linkAddress && unsupported("common-address") is string noCa)
+        {
+            throw new UsageException("--common-address other than the link address: " + noCa);
+        }
         int hold = 0, scn = 0, fun = 0, inf = 0, dco = 0, rii = 1, duration = 1000, maxAsdus = 0;
         var svc = new ServiceArgs();
         var time = DateTime.UtcNow;

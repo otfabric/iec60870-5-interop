@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0",
   "name": "baseline",
-  "description": "One IEC 102 integrated total station (an electricity meter, REE profile): measuring point address 1 with an access key, its product identification and a clock that stands still until it is set, three hourly integration periods of six operational integrated totals on record address 11 as absolute values (C_CI_NT_2) and as increments (C_CI_NU_2), with some quality bits set, and the tariff information of contract I (register 134): two records of current values and two billing periods of stored values.",
+  "description": "One IEC 102 integrated total station (an electricity meter, REE profile): measuring point address 1 with an access key, its product identification and a clock that stands still until it is set, three hourly integration periods of six operational integrated totals on record address 11 as absolute values (C_CI_NT_2) and as increments (C_CI_NU_2), with some quality bits set, three daily periods of two totals on record address 21 as absolute values only, and the tariff information of contract I (register 134): two records of current values and two billing periods of stored values.",
   "station": {
     "commonAddress": 1, "accessKey": 7, "clock": "2026-01-15T10:20:30.500",
     "product": {"standard": 42, "manufacturer": 33, "product": 20261115}
@@ -10,7 +10,7 @@
     { "record": 11, "kind": "absolute", "periods": [
       { "end": "2026-01-01T01:00", "totals": [
         {"address": 1, "value": 152000, "quality": 0},
-        {"address": 2, "value": 0, "quality": 0},
+        {"address": 2, "value": 0, "quality": 64},
         {"address": 3, "value": 3010, "quality": 0},
         {"address": 4, "value": 0, "quality": 0},
         {"address": 5, "value": 0, "quality": 0},
@@ -54,9 +54,23 @@
         {"address": 1, "value": 127, "quality": 2},
         {"address": 2, "value": 0, "quality": 0},
         {"address": 3, "value": 9, "quality": 0},
-        {"address": 4, "value": 0, "quality": 0},
+        {"address": 4, "value": 0, "quality": 32},
         {"address": 5, "value": 0, "quality": 0},
         {"address": 6, "value": 7, "quality": 0}
+      ] }
+    ] },
+    { "record": 21, "kind": "absolute", "periods": [
+      { "end": "2026-01-02T00:00", "totals": [
+        {"address": 1, "value": 155000, "quality": 0},
+        {"address": 2, "value": 0, "quality": 0}
+      ] },
+      { "end": "2026-01-03T00:00", "totals": [
+        {"address": 1, "value": 158100, "quality": 64},
+        {"address": 2, "value": 0, "quality": 0}
+      ] },
+      { "end": "2026-01-04T00:00", "totals": [
+        {"address": 1, "value": 161050, "quality": 32},
+        {"address": 2, "value": 0, "quality": 0}
       ] }
     ] }
   ],

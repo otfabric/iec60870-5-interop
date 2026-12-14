@@ -35,6 +35,7 @@ internal static class Program
                     return ClientRunner.Run(Adapter, argv[1], new Args(argv.Skip(2)), () => new Open103Link(), what => what switch
                     {
                         "broadcast" => "IEC8705103Manager sends to the link address it was made with only",
+                        "common-address" => "IEC8705103Manager is made with one address (shim.cpp, o103_open), which its requests carry as the common address too",
                         "generic-read" or "generic-write" => "IEC8705103Manager has no generic services (GenericService() returns false)",
                         "disturbance-list" => "IEC8705103Manager has no request of the list (TOO 24): it reacts to the ASDU 23 the station sends",
                         _ when what.StartsWith("fun ", StringComparison.Ordinal) =>

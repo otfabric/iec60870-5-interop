@@ -433,7 +433,14 @@ class Client:
         self.connected = True
 
     def login(self):
-        got = self.call(self.app.authenticate, self.o["key"])
+        try:
+            got = self.call(self.app.authenticate, self.o["key"])
+        except Failure as e:
+            # The library raises on a cause 13..18; the contract calls any
+            # refusal of C_AC_NA_2 login-refused, not only the P/N bit.
+            if e.code == "negative-confirmation":
+                raise Failure("login-refused", "the station refused the login: %s" % e.message) from e
+            raise
         conf = [f for f in mirrors(got, app_asdu.C_AC_NA_2.type) if is_confirmation(f)]
         if not conf or is_negative(conf[-1]):
             raise Failure("login-refused", "the station refused the access key")
