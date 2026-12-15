@@ -137,11 +137,19 @@ public static class ClientRunner
 
         var host = a.Str("--host");
         var port = a.Range("--port", 2401, 1, 65535);
+        var caGiven = a.Has("--common-address");
         var ca = a.Range("--common-address", 1, 0, 255);
         var timeoutMs = a.Range("--timeout-ms", 5000, 1, 3600000);
         var connectMs = a.Range("--connect-timeout-ms", 5000, 1, 3600000);
         var collectMs = a.Range("--collect-ms", 0, 0, 3600000);
         var linkAddress = a.Link();
+        // Only an explicit --common-address: by default the station's link
+        // address stands for its common address too (a link address other
+        // than 1 tests the link start-up, not the common address).
+        if (caGiven && ca != linkAddress && unsupported("common-address") is string noCa)
+        {
+            throw new UsageException("--common-address other than the link address: " + noCa);
+        }
         int hold = 0, scn = 0, fun = 0, inf = 0, dco = 0, rii = 1, duration = 1000, maxAsdus = 0;
         var svc = new ServiceArgs();
         var time = DateTime.UtcNow;
@@ -526,7 +534,8 @@ public static class ClientRunner
 
     /// <summary>The features of a capability document, with the IEC 101/104 ones false.</summary>
     public static Dictionary<string, object?> Features(bool gi, bool clockSync, bool command, bool ident, bool measurands, bool broadcast,
-        bool generic = false, bool disturbanceList = false, bool disturbanceData = false, bool disturbanceDataServer = false) => new()
+        bool generic = false, bool disturbanceList = false, bool disturbanceData = false, bool disturbanceDataServer = false,
+        bool commonAddress = true) => new()
     {
         ["generalInterrogation"] = gi, ["groupInterrogation"] = false, ["counterInterrogation"] = false, ["read"] = false,
         ["clockSync"] = clockSync, ["testCommand"] = false, ["directCommands"] = command, ["selectBeforeOperate"] = false,
@@ -537,6 +546,7 @@ public static class ClientRunner
         ["fileUploadClient"] = false, ["fileDirectoryServer"] = false, ["fileDirectoryClient"] = false,
         ["redundancyServer"] = false, ["redundancyClient"] = false, ["secureAuthentication"] = false,
         ["unbalancedMode"] = true, ["balancedMode"] = false, ["distinctBalancedAddresses"] = false,
+        ["unbalancedCommonAddress"] = commonAddress,
         ["generalCommand"] = command, ["identification"] = ident, ["measurands"] = measurands,
         ["broadcastClockSync"] = broadcast, ["genericServices"] = generic, ["disturbanceList"] = disturbanceList,
         ["disturbanceData"] = disturbanceData, ["disturbanceDataServer"] = disturbanceDataServer,

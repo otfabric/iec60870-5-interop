@@ -132,6 +132,7 @@ func printCapabilities() int {
 			"unbalancedMode":            true,
 			"balancedMode":              false,
 			"distinctBalancedAddresses": false,
+			"unbalancedCommonAddress":   true,
 			"generalCommand":            true,
 			"identification":            true,
 			"measurands":                true,

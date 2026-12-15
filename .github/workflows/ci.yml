@@ -103,7 +103,7 @@ jobs:
   selftest:
     name: Build, smoke, cross-stack (${{ matrix.arch }})
     runs-on: ${{ matrix.runner }}
-    timeout-minutes: 75
+    timeout-minutes: 120  # v0.9.0: about 62 min on amd64, 90 on arm64
     needs: validate
     strategy:
       fail-fast: false

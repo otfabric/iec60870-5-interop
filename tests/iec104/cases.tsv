@@ -53,3 +53,35 @@ case.file-get-ioa-30000	ro	0	ok=true error=- conf= term=false asdus=F_FR_NA_1/13
 case.file-get-ioa-30001	ro	0	ok=true error=- conf= term=false asdus=F_FR_NA_1/13,F_SR_NA_1/13,F_SG_NA_1/13,F_SG_NA_1/13,F_SG_NA_1/13,F_SG_NA_1/13,F_SG_NA_1/13,F_SG_NA_1/13,F_SG_NA_1/13,F_SG_NA_1/13,F_SG_NA_1/13,F_LS_NA_1/13,F_SR_NA_1/13,F_SG_NA_1/13,F_SG_NA_1/13,F_SG_NA_1/13,F_SG_NA_1/13,F_SG_NA_1/13,F_SG_NA_1/13,F_SG_NA_1/13,F_SG_NA_1/13,F_SG_NA_1/13,F_LS_NA_1/13,F_SR_NA_1/13,F_SG_NA_1/13,F_SG_NA_1/13,F_SG_NA_1/13,F_SG_NA_1/13,F_LS_NA_1/13,F_LS_NA_1/13	server:fileServer,client:fileClient	file-get --ioa 30001
 case.file-get-ioa-39999	ro	1	ok=false error=negative-confirmation conf= term=false asdus=F_SC_NA_1/47	server:fileServer,client:fileClient	file-get --ioa 39999
 case.file-get-ioa-30000-name-9	ro	1	ok=false error=negative-confirmation conf= term=false asdus=F_SC_NA_1/47	server:fileServer,client:fileClient	file-get --ioa 30000 --name 9
+# Coverage of v0.9.0: time-tagged DC and SE, deactivation beyond C_SC, SBO of
+# C_RC, illegal C_RC state, originator address and cause 46 on commands, the
+# broadcast and a foreign common address on C_CI, C_CS, C_TS and C_RD, refused
+# QCC and QOI, reads of every monitor type, and a three-octet IOA.
+case.command-type-c-dc-na-1-ioa-501-value-1-with-time	rw	0	ok=true error=- conf=7 term=true asdus=C_DC_TA_1/7,M_DP_TB_1/3,C_DC_TA_1/10	server:timeTaggedCommands,client:timeTaggedCommands	command --type C_DC_NA_1 --ioa 501 --value 1 --with-time
+case.command-type-c-se-na-1-ioa-503-value-12345-with-time	rw	0	ok=true error=- conf=7 term=true asdus=C_SE_TA_1/7,M_ME_TD_1/11,C_SE_TA_1/10	server:timeTaggedCommands,client:timeTaggedCommands	command --type C_SE_NA_1 --ioa 503 --value -12345 --with-time
+case.command-type-c-dc-na-1-ioa-501-value-1-mode-cancel	rw	0	ok=true error=- conf=7,9 term=false asdus=C_DC_NA_1/7,C_DC_NA_1/9	-	command --type C_DC_NA_1 --ioa 501 --value 1 --mode cancel
+case.command-type-c-se-nc-1-ioa-502-value-49-5-mode-cancel	rw	0	ok=true error=- conf=7,9 term=false asdus=C_SE_NC_1/7,C_SE_NC_1/9	-	command --type C_SE_NC_1 --ioa 502 --value 49.5 --mode cancel
+case.command-type-c-sc-na-1-ioa-510-value-true-mode-cancel-with-time	rw	0	ok=true error=- conf=7,9 term=false asdus=C_SC_TA_1/7,C_SC_TA_1/9	server:timeTaggedCommands,client:timeTaggedCommands	command --type C_SC_NA_1 --ioa 510 --value true --mode cancel --with-time
+case.command-type-c-rc-na-1-ioa-505-value-2-mode-sbo	rw	0	ok=true error=- conf=7,7 term=true asdus=C_RC_NA_1/7,C_RC_NA_1/7,M_ST_TB_1/11,C_RC_NA_1/10	-	command --type C_RC_NA_1 --ioa 505 --value 2 --mode sbo
+case.command-type-c-rc-na-1-ioa-505-value-3	ro	1	ok=false error=negative-confirmation conf=7n term=false asdus=C_RC_NA_1/7	-	command --type C_RC_NA_1 --ioa 505 --value 3
+case.command-type-c-sc-na-1-ioa-500-value-false-originator-address-7	rw	0	ok=true error=- conf=7 term=true asdus=C_SC_NA_1/7,M_SP_TB_1/11,C_SC_NA_1/10	-	command --type C_SC_NA_1 --ioa 500 --value false --originator-address 7
+case.command-type-c-sc-na-1-ioa-500-value-false-common-address-7	ro	1	ok=false error=negative-confirmation conf=46n term=false asdus=C_SC_NA_1/46	-	command --type C_SC_NA_1 --ioa 500 --value false --common-address 7
+case.command-type-c-sc-na-1-ioa-70000-value-true	ro	1	ok=false error=negative-confirmation conf=47n term=false asdus=C_SC_NA_1/47	-	command --type C_SC_NA_1 --ioa 70000 --value true
+case.counter-interrogate-common-address-7	ro	1	ok=false error=negative-confirmation conf=46n term=false asdus=C_CI_NA_1/46	-	counter-interrogate --common-address 7
+case.counter-interrogate-common-address-65535	ro	0	ok=true error=- conf=7 term=true asdus=C_CI_NA_1/7,M_IT_NA_1/37,C_CI_NA_1/10	-	counter-interrogate --common-address 65535
+case.counter-interrogate-qcc-1	ro	1	ok=false error=negative-confirmation conf=7n term=false asdus=C_CI_NA_1/7	-	counter-interrogate --qcc 1
+case.counter-interrogate-qcc-197	ro	1	ok=false error=negative-confirmation conf=7n term=false asdus=C_CI_NA_1/7	-	counter-interrogate --qcc 197
+case.interrogate-qoi-37	ro	1	ok=false error=negative-confirmation conf=7n term=false asdus=C_IC_NA_1/7	-	interrogate --qoi 37
+case.clock-sync-common-address-7	ro	1	ok=false error=negative-confirmation conf=46n term=false asdus=C_CS_NA_1/46	-	clock-sync --time 2026-10-09T15:35:12.345Z --common-address 7
+case.clock-sync-common-address-65535	ro	0	ok=true error=- conf=7 term=false asdus=C_CS_NA_1/7	-	clock-sync --time 2026-10-09T15:35:12.345Z --common-address 65535
+case.test-command-common-address-7	ro	1	ok=false error=negative-confirmation conf=46n term=false asdus=C_TS_TA_1/46	-	test-command --common-address 7
+case.read-ioa-100-common-address-7	ro	1	ok=false error=negative-confirmation conf=46n term=false asdus=C_RD_NA_1/46	-	read --ioa 100 --common-address 7
+case.read-ioa-101	ro	0	ok=true error=- conf= term=false asdus=M_DP_NA_1/5	-	read --ioa 101
+case.read-ioa-102	ro	0	ok=true error=- conf= term=false asdus=M_ST_NA_1/5	-	read --ioa 102
+case.read-ioa-103	ro	0	ok=true error=- conf= term=false asdus=M_BO_NA_1/5	-	read --ioa 103
+case.read-ioa-110	ro	0	ok=true error=- conf= term=false asdus=M_SP_NA_1/5	-	read --ioa 110
+case.read-ioa-200	ro	0	ok=true error=- conf= term=false asdus=M_ME_NA_1/5	-	read --ioa 200
+case.read-ioa-201	ro	0	ok=true error=- conf= term=false asdus=M_ME_NB_1/5	-	read --ioa 201
+case.read-ioa-210	ro	0	ok=true error=- conf= term=false asdus=M_ME_NB_1/5	-	read --ioa 210
+case.read-ioa-500	ro	1	ok=false error=negative-confirmation conf=47n term=false asdus=C_RD_NA_1/47	-	read --ioa 500
+case.read-ioa-16777215	ro	1	ok=false error=negative-confirmation conf=47n term=false asdus=C_RD_NA_1/47	-	read --ioa 16777215

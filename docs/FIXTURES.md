@@ -552,8 +552,9 @@ product: 20261115}`.
 
 | Record | Kind | Periods (end) | Totals |
 |-------:|------|---------------|--------|
-| 11 | absolute (M_IT_TG_2) | 2026-01-01T01:00, 02:00, 03:00 | addresses 1..6 (REE: active import, export, reactive quadrants 1..4); quality 16 (bit 4) on address 1 of 02:00, 128 (IV) on address 6 of 03:00 |
-| 11 | incremental (M_IT_TK_2) | the same | the differences; 128 (IV) on address 3 of 02:00, 2 (bit 1) on address 1 of 03:00 |
+| 11 | absolute (M_IT_TG_2) | 2026-01-01T01:00, 02:00, 03:00 | addresses 1..6 (REE: active import, export, reactive quadrants 1..4); quality 64 (CA) on address 2 of 01:00, 16 (bit 4) on address 1 of 02:00, 128 (IV) on address 6 of 03:00 |
+| 11 | incremental (M_IT_TK_2) | the same | the differences; 128 (IV) on address 3 of 02:00, 2 (bit 1) on address 1 and 32 (CY) on address 4 of 03:00 |
+| 21 | absolute (M_IT_TG_2) only | 2026-01-02T00:00, 01-03, 01-04 (daily) | addresses 1 and 2; 64 (CA) on address 1 of 01-03, 32 (CY) on address 1 of 01-04. C_CI_NU_2 on record 21 is refused with cause 14 |
 
 Tariff information of register 134 (contract I): two records of current
 values (addresses 1 and 2, period from 2026-01-01T00:00 to 2026-01-15T10:00)

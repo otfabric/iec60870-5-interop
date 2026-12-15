@@ -61,6 +61,9 @@ public sealed class Args(IEnumerable<string> rest)
 
     public bool Flag(string name) => _rest.Remove(name);
 
+    /// <summary>The flag is on the command line (its value not taken yet).</summary>
+    public bool Has(string name) => _rest.Contains(name);
+
     public void Finish(string context)
     {
         if (_rest.Count > 0)

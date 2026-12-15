@@ -56,3 +56,10 @@ feature.redundancy.stopdt	rw	0	ok=true error=- conf=7,7 term=true asdus=C_IC_NA_
 feature.redundancy.takeover	rw	0	ok=true error=- conf=7,7 term=true asdus=C_IC_NA_1/7,M_SP_NA_1/20,M_DP_NA_1/20,M_BO_NA_1/20,M_ME_NB_1/20,M_ME_NC_1/20,C_IC_NA_1/10,C_IC_NA_1/7,M_SP_NA_1/20,M_DP_NA_1/20,M_BO_NA_1/20,M_ME_NB_1/20,M_ME_NC_1/20,C_IC_NA_1/10 redundancy=7/7/0/false	server:redundancyServer,client:redundancyClient	@ext --redundancy-group	redundancy --switchover takeover
 # The same station without a group has no queue, so the client must time out.
 feature.redundancy.no-group	rw	1	ok=false error=timeout conf=7 term=true asdus=C_IC_NA_1/7,M_SP_NA_1/20,M_DP_NA_1/20,M_BO_NA_1/20,M_ME_NB_1/20,M_ME_NC_1/20,C_IC_NA_1/10 redundancy=7/0/0/false	server:groupInterrogation,client:redundancyClient	@ext	redundancy --timeout-ms 2000
+#
+# APCI asymmetry (clauses 5.1, 5.2, 5.5): only the station sends test frames,
+# only the client does, and a client whose w exceeds the station's k
+# acknowledges on t2.
+feature.apci.server-testfr	ro	0	ok=true error=- conf= term=false asdus=	server:apciParameters,client:apciParameters	--t1 2 --t2 1 --t3 2	connect --hold-ms 6000
+feature.apci.client-testfr	ro	0	ok=true error=- conf= term=false asdus=	server:apciParameters,client:apciParameters	-	connect --hold-ms 6000 --t1 2 --t2 1 --t3 2
+feature.apci.server-k1-client-t2	ro	0	ok=true error=- conf=7 term=true asdus=C_IC_NA_1/7,M_SP_NA_1/20,M_DP_NA_1/20,M_ST_NA_1/20,M_BO_NA_1/20,M_SP_NA_1/20,M_ME_NA_1/20,M_ME_NB_1/20,M_ME_NC_1/20,M_ME_NB_1/20,C_IC_NA_1/10	server:apciParameters,client:apciParameters	--k 1 --w 1	interrogate --t1 3 --t2 1 --timeout-ms 30000

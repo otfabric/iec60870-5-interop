@@ -79,7 +79,7 @@ func TestCapabilities(t *testing.T) {
 	}
 	f := c["features"].(object)
 	for _, name := range []string{"generalCommand", "identification", "measurands", "broadcastClockSync", "genericServices",
-		"disturbanceList", "disturbanceData", "disturbanceDataServer", "unbalancedMode"} {
+		"disturbanceList", "disturbanceData", "disturbanceDataServer", "unbalancedMode", "unbalancedCommonAddress"} {
 		if f[name] != true {
 			t.Errorf("feature %s: %v", name, f[name])
 		}

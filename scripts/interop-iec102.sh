@@ -46,9 +46,10 @@ values() {
 KEY=$(jq '.station.accessKey' "${FIXTURE}")
 REE=(--profile ree --access-key "${KEY}")
 # The integration periods of the fixture as the documents carry them.
-PERIODS='def periods($k; $lo; $hi; $first; $last): [.totals[] | select(.kind == $k and .record == 11) | .periods[]
+PERIODS='def periods_of($r; $k; $lo; $hi; $first; $last): [.totals[] | select(.kind == $k and .record == $r) | .periods[]
     | select(.end >= $lo and .end <= $hi) | {time: .end, su: false, timeInvalid: false,
-      objects: [.totals[] | select(.address >= $first and .address <= $last)]} | select(.objects != [])];'
+      objects: [.totals[] | select(.address >= $first and .address <= $last)]} | select(.objects != [])];
+    def periods($k; $lo; $hi; $first; $last): periods_of(11; $k; $lo; $hi; $first; $last);'
 got_periods() { echo "[.asdus[] | select(.typeId == $1 and .cot == 5) | {time, su, timeInvalid, objects}]"; }
 TARIFF='def records($when): [.tariffs[] | select(.register == 134) | .[$when][]];'
 
@@ -71,6 +72,14 @@ values values.read-totals-subset "server:integratedTotals,client:integratedTotal
     "read-totals of two periods and addresses 1..3 returns those of the fixture" \
     "${PERIODS}"' periods("incremental"; "2026-01-01T02:00"; "2026-01-01T03:00"; 1; 3)' "$(got_periods 11)" \
     read-totals --kind incremental --from 2026-01-01T02:00 --to 2026-01-01T03:00 --first 1 --last 3
+values values.read-totals-daily "server:integratedTotals,client:integratedTotals" \
+    "read-totals of record address 21 returns its daily periods, quality bits CA and CY included" \
+    "${PERIODS}"' periods_of(21; "absolute"; "2026-01-01T00:00"; "2026-01-05T00:00"; 1; 6)' "$(got_periods 8)" \
+    read-totals --record 21 --first 1 --last 6 --from 2026-01-01T00:00 --to 2026-01-05T00:00
+values values.read-totals-one-minute "server:integratedTotals,client:integratedTotals" \
+    "read-totals whose range is one period's end returns that period (the bounds are inclusive)" \
+    "${PERIODS}"' periods("absolute"; "2026-01-01T02:00"; "2026-01-01T02:00"; 1; 255)' "$(got_periods 8)" \
+    read-totals --from 2026-01-01T02:00 --to 2026-01-01T02:00
 values values.read-tariff-current "server:tariffInformation,client:tariffInformation" \
     "read-tariff returns the fixture's current records, one per ASDU" \
     "${TARIFF}"' [records("current")[] | {count: 1, record: 134, object: .}]' \
@@ -102,6 +111,16 @@ for server in ${SERVERS[@]+"${SERVERS[@]}"}; do
         value_check values.set-time-event "${client}" "${server}" "set-time" \
             "$(docker logs "${name}" 2>/dev/null | jq -c 'select(.event == "set-time") | .time' 2>/dev/null)" \
             '"2026-02-03T04:05:06.789"' "the station's set-time event has the time sent"
+        # A summer time: the SU bit that was set is the one read back. Which SU
+        # a client sends for a time is its own choice; the station's event says.
+        doc=$(run_client "${client}" set-time --time 2026-07-01T12:00:00.000 "${REE[@]}" --host "${name}")
+        keep "iec102-values-set-time-summer-${client}->${server}" "${doc}"
+        after=$(run_client "${client}" read-time --host "${name}")
+        keep "iec102-values-set-time-summer-read-${client}->${server}" "${after}"
+        value_check values.set-time-su-read-back "${client}" "${server}" "set-time" \
+            "$(jq -c '[.asdus[] | select(.typeId == 72 and .cot == 5) | .objects[] | {time, su}]' <<<"${after}" 2>/dev/null)" \
+            "$(docker logs "${name}" 2>/dev/null | jq -c 'select(.event == "set-time") | {time, su}' 2>/dev/null | tail -1 | jq -c '[.]' 2>/dev/null)" \
+            "a later read-time reads the summer time and the SU bit that were set"
         stop_server "${name}"
     done
 done
