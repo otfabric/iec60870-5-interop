@@ -18,6 +18,63 @@ section per version, newest first, each ending with a `---` line.
 
 ---
 
+## v0.9.0
+
+**Date:** 2026-12-15
+**Previous release:** v0.8.1
+
+Wider coverage of the four standards with the operations the contract
+already has, two adapter fixes it found, and contract 2.4 (one IEC 103
+feature).
+
+### Added
+
+- IEC 104, 28 cases (`tests/iec104/cases.tsv`):
+  - C_DC_TA_1 and C_SE_TA_1;
+  - deactivation of C_DC, C_SE_NC and a time-tagged C_SC;
+  - SBO of C_RC, and C_RC state 3 refused;
+  - the originator address on a command;
+  - cause 46 on C_SC, C_CI, C_CS, C_TS and C_RD;
+  - the broadcast address on C_CI and C_CS;
+  - QCC 1 and 197 and QOI 37 refused;
+  - a read of every monitor type and of quality points;
+  - a command address refused on a read, and IOAs 70000 and 16777215.
+- IEC 104, 3 feature cases (`tests/iec104/feature-cases.tsv`): only the station sends test frames, only the client does, and a client whose w exceeds the station's k acknowledges on t2 (clauses 5.1, 5.2, 5.5).
+- IEC 101, 32 cases in both link modes (`tests/iec101/cases.tsv`):
+  - reads of every monitor type and of a command address;
+  - refused commands: wrong type at the address, C_RC states 0 and 3, C_DC state 0, a foreign common address;
+  - SBO of C_RC, C_SE_NA and C_SE_NB; deactivation of C_SE_NC; QL 1;
+  - the broadcast address on C_CI and C_CS, and QCC 1 refused;
+  - the originator address on a command;
+  - link addresses 0, 254 and 65534;
+  - the field-size sets 0/2/2/3 and 1/1/1/3, and an idle hold at 0/1/1/2 and 2/2/2/3.
+- IEC 102:
+  - the fixture's record address 21 holds daily absolute totals only, so C_CI_NU_2 is refused with cause 14;
+  - the quality bits CA (64) and CY (32) are set on record 11 and record 21;
+  - 7 cases: cause 14, daily periods, a one-minute range (the bounds are inclusive), a stored-tariff range on one billing period's end, a range with no stored record (cause 18), and cause 16 on read-time and on the REE login;
+  - value checks of record 21, the inclusive range, and the SU bit: a summer time set with C_CS_TA_2 is read back with the SU that was set.
+- IEC 103, 7 cases:
+  - OFF to the ON-only 160/19, DCO 0, and 160/68 (not used in the control direction), each refused with cause 21;
+  - RII 255 and SCN 255;
+  - the global common address 255 on a general interrogation and a clock synchronization (clause 7.2.4, the station's reading).
+
+### Changed
+
+- Container contract 2.4: IEC 103 capability documents have the feature `unbalancedCommonAddress`. A client that cannot send a common address other than its link address declares it false and refuses an explicit `--common-address` that differs with a usage error. The two global-address cases need it. open103 declares it false: IEC8705103Manager is made with one address. The other IEC 103 images declare it true.
+- `own/go-iec60870-5` on go-iec60870-5 v0.25.0. The IEC 102 station answers C_TI_NA_2 through `Config.SystemTime` with the time b last set, SU and IV included, as the fixture says. Before, it reported SU 0.
+
+### Fixed
+
+- `iec101-lib60870` and `iec104-lib60870`: a clock synchronization to the broadcast address is confirmed with the station's common address, as every other answer is (docs/FIXTURES.md, "Answers always carry `CA`"). Before, the confirmation mirrored 255 or 65535.
+- `iec102-gisce`: a REE login refused with a cause 13..18 (another common address: cause 16) is the error `login-refused`, as the contract says. Before, it was `negative-confirmation`; only the P/N bit gave `login-refused`.
+- `iec103-open103`: an explicit `--common-address` other than the link address is a usage error, as the contract requires. Before, it was silently sent to the link address.
+
+### Results
+
+CI on the branch (linux/amd64, `:dev` images): every smoke run, every cross-stack run and the codec check pass, 8071 pass and 0 fail in the self-test documents (750 unsupported, 269 known-difference). Locally, against go-iec60870-5 v0.25.0's own images: IEC 102 215 pass and 0 fail (gisce, SU read-back included); IEC 103 212 pass, 0 fail, 37 unsupported and 52 known-difference (the existing waivers). The self-test now takes about 62 minutes on amd64 and 90 on arm64, so the build jobs of CI and of the Release workflow allow 120 minutes (75 and 60 before).
+
+---
+
 ## v0.8.1
 
 **Date:** 2026-12-14

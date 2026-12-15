@@ -89,7 +89,7 @@ jobs:
     name: Build, test, push (${{ matrix.arch }})
     needs: version
     runs-on: ${{ matrix.runner }}
-    timeout-minutes: 60
+    timeout-minutes: 120  # the self-test of CI runs here too (ci.yml)
     strategy:
       fail-fast: true
       matrix:
