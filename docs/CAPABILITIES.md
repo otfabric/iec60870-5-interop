@@ -335,9 +335,9 @@ says what the library knows.
    NFE from 1, and no ASDU 23 after an interrogation (read in the source and
    seen against its own client; no pairing evaluates it).
 10. riclolsen/go-iecp5 cs103 names the type identifications 10, 11, 21 and
-    23..31 (cs103/asdu.go:48-64, "Disturbance data transfer (not implemented
+    23..31 (v0.7.1, cs103/asdu.go:49-65, "Disturbance data transfer (not implemented
     by this package)") and has no builder or decoder for any of them
-    (cs103/elements.go:435-451 builds 6, 7, 20 only).
+    (cs103/elements.go:436-462 and monitor.go build other types only).
 11. ARIEC103 builds ASDU 6, 7 and 20 only
     (src/ArIEC103.Master/Protocol/Iec103AsduBuilder.cs:8-35), its
     `AsduDecoder` names type 23 ("Disturbance-related ASDU") and decodes none

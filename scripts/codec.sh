@@ -39,7 +39,7 @@ set_link_mode
 CODEC="${CODEC:-roboplc}"
 CODEC_IMAGE="${CODEC_IMAGE:-${REGISTRY}/iec60870-5-interop-codec-${CODEC}:${VERSION}}"
 # The relay runs in the Python image of the IEC 102 meter (versions.yaml).
-RELAY_IMAGE="${RELAY_IMAGE:-${BASE_REGISTRY:-docker.io/library}/python:3.12-slim-bookworm@sha256:44cf1793efa7c7a476bb0f2cff81443f4a072c90c1cb127e2924933daa3e8c64}"
+RELAY_IMAGE="${RELAY_IMAGE:-${BASE_REGISTRY:-docker.io/library}/python:3.12-slim-bookworm@sha256:632b142d1919e68b62ff253ce73cec78dc0ea7ae7809f096f50e36311ac3d0b2}"
 CASES="${ROOT}/tests/${STANDARD}/cases.tsv"
 PORT=2404
 [[ "${STANDARD}" == iec101 ]] && PORT=2401

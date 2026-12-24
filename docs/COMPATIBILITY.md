@@ -9,6 +9,13 @@ before it publishes the images of a version.
 
 Reproduce: `make images`, then `make documents` (or the commands per row).
 
+Repeated for v0.9.1 on 2026-12-24 (linux/arm64, `:dev` images) after
+digitalpetri `a94e5c8`, go-iecp5 v0.7.1 and new base image digests, on the
+cases of v0.9.0: every smoke run passes; IEC 101 1521 pass and 99 unsupported
+unbalanced, 1712 pass and no known difference balanced; IEC 103 39 pass, 69
+known-difference, 41 unsupported; 0 fail. Of the IEC 104 images only the base
+digests changed. `reports/` still holds the v0.7.1 run.
+
 Repeated for v0.7.1 on 2026-12-13 (`make ci`, linux/arm64, `:dev` images)
 after Go 1.27.5 and go-iecp5 v0.5.1 (issue #27): the same counts as v0.7.0
 below, 0 fail; `reports/` holds that run (5857 pass, 667 unsupported, 153
@@ -102,10 +109,11 @@ default field sizes, 33 `case.fields-*`), plus the value and session checks.
   6 cases x 3 servers; `unbalancedCommonAddress` false), and the three
   `case.fields-0112.*` cases (no link address field, balanced only) for all
   nine pairings.
-- **Known difference (balanced, 64):** every case, value and session check of
+- **Known difference (balanced, 64), fixed upstream after `97e2c38`** (the
+  runs since v0.9.1 pin `a94e5c8` and have none): every case, value and session check of
   cbsigma's client against digitalpetri's server that sends an ASDU
   (`digitalpetri-balanced-server-no-link-reset` in
-  `tests/iec101/known-bugs.tsv`). A balanced digitalpetri station never
+  `tests/iec101/known-bugs.tsv` up to v0.9.0). A balanced digitalpetri station never
   initializes its own primary direction: frames of the run (IEC101_TRACE=1,
   cbsigma client, digitalpetri server, one-octet link address 1):
 
@@ -215,10 +223,10 @@ Not shown by the contract 2.3 run either:
 
 ### Known upstream defects
 
-One, from the contract 2.3 run: `digitalpetri-balanced-server-no-link-reset`
-in `tests/iec101/known-bugs.tsv` (a balanced digitalpetri station sends user
-data without resetting the controlling station's link first; evidence
-above).
+None open. `digitalpetri-balanced-server-no-link-reset`, from the contract
+2.3 run (a balanced digitalpetri station sent user data without resetting the
+controlling station's link first; evidence above), is fixed in the pinned
+`a94e5c8`.
 
 ## IEC 60870-5-102
 

@@ -161,7 +161,7 @@ run_client "${ADAPTER}" command --type C_SC_NA_1 --ioa 500 --value false --host 
 run_client "${ADAPTER}" clock-sync --time 2026-10-09T15:35:12.345Z --host "${name}" >/dev/null
 sleep 0.3
 events=$(docker logs "${name}" 2>/dev/null)
-if grep -v '^{' <<<"${events}" | grep -q .; then fail "server stdout has lines that are not JSON"; else ok "server stdout is JSON Lines only"; fi
+if grep -q '^[^{]' <<<"${events}"; then fail "server stdout has lines that are not JSON"; else ok "server stdout is JSON Lines only"; fi
 # An adapter whose library has no hook for STARTDT says so in its capabilities.
 if jq -e '.features.dataTransferEvents == true' <<<"${caps}" >/dev/null 2>&1; then
     transfer='.event == "data-transfer-started" and (.peer | type == "string")'

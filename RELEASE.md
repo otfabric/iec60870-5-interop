@@ -18,6 +18,25 @@ section per version, newest first, each ending with a `---` line.
 
 ---
 
+## v0.9.1
+
+**Date:** 2026-12-24
+**Previous release:** v0.9.0
+
+### Changed
+
+- digitalpetri/iec60870 `a94e5c8` (was `97e2c38`). Its balanced station resets the controlling station's link before it sends user data ([digitalpetri/iec60870#67](https://github.com/digitalpetri/iec60870/pull/67)), so the 64 known differences `digitalpetri-balanced-server-no-link-reset` of the balanced IEC 101 run are passes, and the entry in `tests/iec101/known-bugs.tsv` is gone. Netty 4.1.142.Final comes with it.
+- riclolsen/go-iecp5 v0.7.1 (was v0.5.1), the IEC 103 client. v0.7.0 adds an IEC 103 station, which the adapter does not use.
+- The base and tool images at their current digests (versions.yaml).
+- Own image module (`own/go-iec60870-5`, not part of this release): go-iec60870-5 v0.25.1 (was v0.25.0).
+- The contract, the fixtures and the cases are unchanged, as are the other references.
+
+### Fixed
+
+- `scripts/smoke.sh`: the check that a server prints only JSON Lines could pass over a line that is not JSON, when `grep -q` ended the pipe before its writer (with `pipefail`).
+
+---
+
 ## v0.9.0
 
 **Date:** 2026-12-15

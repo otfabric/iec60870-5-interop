@@ -153,8 +153,8 @@ one of them to `/licenses/<module path>/` and fails when one has none.
 
 | Component | Version | Licence | Source |
 |-----------|---------|---------|--------|
-| digitalpetri/iec60870 (modules iec60870-core, -cs101, -cs104, -application, -transport-tcp, -tcp) | commit `97e2c38ef76311a32d27ff5daf8a4249954859d6` (0.1.0-SNAPSHOT, no release) | EPL-2.0 | https://github.com/digitalpetri/iec60870 |
-| Netty (buffer, codec, common, handler, resolver, transport, transport-native-unix-common) | 4.1.140.Final | Apache-2.0 | https://netty.io (Maven Central) |
+| digitalpetri/iec60870 (modules iec60870-core, -cs101, -cs104, -application, -transport-tcp, -tcp) | commit `a94e5c8fdd3623ccb6aab974e0a2f5c5c36dfafa` (0.1.0-SNAPSHOT, no release) | EPL-2.0 | https://github.com/digitalpetri/iec60870 |
+| Netty (buffer, codec, common, handler, resolver, transport, transport-native-unix-common) | 4.1.142.Final | Apache-2.0 | https://netty.io (Maven Central) |
 | SLF4J API and simple binding | 2.0.20 | MIT | https://www.slf4j.org (Maven Central) |
 | JSpecify | 1.0.1 | Apache-2.0 | https://jspecify.dev (Maven Central) |
 | jOOU | 0.9.6 | Apache-2.0 | https://github.com/jOOQ/jOOU (Maven Central) |
@@ -216,7 +216,7 @@ Licence texts in the image: `/licenses/XVincentX-Open103/LICENSE` and
 
 | Component | Version | Licence | Source |
 |-----------|---------|---------|--------|
-| riclolsen/go-iecp5 (packages cs103, cs101, asdu, clog, secevent) | v0.5.1, commit `165a3539534335107cfbb4427b36f3c4a7ee1885` | LGPL-3.0 by its LICENSE file; its README and the cs103 file headers say GPL-3.0 | https://github.com/riclolsen/go-iecp5 |
+| riclolsen/go-iecp5 (packages cs103, cs101, asdu, clog, secevent) | v0.7.1, commit `2e6535e14a8e646f9599296ba219c5d0305fbda8` | LGPL-3.0 by its LICENSE file; its README and the cs103 file headers say GPL-3.0 | https://github.com/riclolsen/go-iecp5 |
 | go.bug.st/serial, creack/goselect, golang.org/x/sys | as in `adapters/iec103/goiecp5/go.mod` | BSD-3-Clause | Go module proxy |
 | Adapter | this repository, `adapters/iec103/goiecp5/` | GPL-3.0-or-later | https://github.com/otfabric/iec60870-5-interop |
 
