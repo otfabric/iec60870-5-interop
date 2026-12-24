@@ -16,7 +16,7 @@
 # THIRD_PARTY_NOTICES.md. The upstream pin is mirrored in versions.yaml.
 
 ARG BASE_REGISTRY=docker.io/library
-ARG PYTHON_DIGEST=sha256:44cf1793efa7c7a476bb0f2cff81443f4a072c90c1cb127e2924933daa3e8c64
+ARG PYTHON_DIGEST=sha256:632b142d1919e68b62ff253ce73cec78dc0ea7ae7809f096f50e36311ac3d0b2
 
 # ---------------------------------------------------------------------------
 # Stage 1: the library from a pinned commit, its dependencies by hash

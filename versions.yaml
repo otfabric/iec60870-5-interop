@@ -19,7 +19,7 @@
 #         validated    smoke and the cross-stack run passed locally, results in
 #                      docs/COMPATIBILITY.md (and reports/ when kept)
 
-interop_version: "0.9.0"
+interop_version: "0.9.1"
 contract_version: "2.4"        # docs/CONTAINER_CONTRACT.md
 fixture_schema: "1.0"          # fixtures/schema/iec60870-5-fixture.schema.json, iec60870-5-102-fixture.schema.json, iec60870-5-103-fixture.schema.json
 
@@ -88,9 +88,9 @@ implementations:
     status: validated
     upstream: "digitalpetri/iec60870"
     repository: "https://github.com/digitalpetri/iec60870"
-    version: "97e2c38"           # no release (0.1.0-SNAPSHOT); head of main on 2026-12-09
-    revision: "97e2c38ef76311a32d27ff5daf8a4249954859d6"
-    source_sha256: "db5248f4c60665a2e61cfd3c2085e2c888b2291ea174292031e8da3d9666fc79"   # GitHub archive of the commit (recorded; the build fetches the commit with git and checks it)
+    version: "a94e5c8"           # no release (0.1.0-SNAPSHOT); head of main on 2026-12-24
+    revision: "a94e5c8fdd3623ccb6aab974e0a2f5c5c36dfafa"
+    source_sha256: "71a5ca1cc4d90d6a684ea35089b2e045ae1a6a5b0e41d3b5c16c609a28620c64"   # GitHub archive of the commit (recorded; the build fetches the commit with git and checks it)
     license: "EPL-2.0"
     language: "Java"
     independent_engine: true
@@ -100,7 +100,7 @@ implementations:
     note: >-
       TcpIec101Client and TcpIec101Server: the library's own FT 1.2 link over
       Netty, no bridge. Built from the pinned commit (not on Maven Central);
-      Netty 4.1.140.Final, SLF4J 2.0.20, JSpecify 1.0.1 and jOOU 0.9.6 are the
+      Netty 4.1.142.Final, SLF4J 2.0.20, JSpecify 1.0.1 and jOOU 0.9.6 are the
       versions its pom pins at that commit. EPL-2.0 without a Secondary License
       notice: the adapter and its image are EPL-2.0. Its unbalanced master
       sends an ASDU to the station whose link address equals the common
@@ -179,9 +179,9 @@ implementations:
     upstream: "riclolsen/go-iecp5 (package cs103)"
     repository: "https://github.com/riclolsen/go-iecp5"
     module: "github.com/riclolsen/go-iecp5"
-    version: "v0.5.1"            # latest release
-    revision: "165a3539534335107cfbb4427b36f3c4a7ee1885"
-    module_sum: "h1:+2etiC/AV19LLTXjmNpAO1EZUJVwufF9FEGAIOD12dk="   # go.sum, verified at build (go mod verify)
+    version: "v0.7.1"            # latest release
+    revision: "2e6535e14a8e646f9599296ba219c5d0305fbda8"
+    module_sum: "h1:Nc0JoAg4fVvK42XvjmpflQq5TWpB9CcM2QaQoJwX1n4="   # go.sum, verified at build (go mod verify)
     license: "LGPL-3.0 (LICENSE file); GPL-3.0 (README, cs103 file headers)"
     language: "Go"
     independent_engine: true
@@ -385,25 +385,25 @@ tooling:
   # checks the Makefile and .github/workflows/ci.yml against these. The Python
   # packages of the validators are hash-pinned in scripts/requirements.txt.
   shellcheck: "koalaman/shellcheck:v0.11.0@sha256:61862eba1fcf09a484ebcc6feea46f1782532571a34ed51fedf90dd25f925a8d"
-  python: "library/python:3.12.16-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016"
+  python: "library/python:3.12.16-slim@sha256:df5f432ededef71dda688441d1e57f631b2427541ac6cce5cf65da41745d3f76"
   binfmt: "tonistiigi/binfmt:qemu-v10.2.3@sha256:400a4873b838d1b89194d982c45e5fb3cda4593fbfd7e08a02e76b03b21166f0"
   buildkit: "moby/buildkit:v0.34.2@sha256:c5f8862f52499773af85bc07695b2379ef08e8002352b0df2c4864c91d78dabe"
   govulncheck: "golang.org/x/vuln/cmd/govulncheck@v1.9.0"   # in ci.yml, with the Go of the golang base image
 
 base_images:
   # Python image of the IEC 102 adapter and of the scripted meter, recorded 2026-11-11.
-  python_3_12_slim_bookworm: "docker.io/library/python:3.12-slim-bookworm@sha256:44cf1793efa7c7a476bb0f2cff81443f4a072c90c1cb127e2924933daa3e8c64"
+  python_3_12_slim_bookworm: "docker.io/library/python:3.12-slim-bookworm@sha256:632b142d1919e68b62ff253ce73cec78dc0ea7ae7809f096f50e36311ac3d0b2"
   # .NET 8 images of the IEC 103 adapters (mcr.microsoft.com), recorded 2026-11-11.
   dotnet_sdk_8_bookworm_slim: "mcr.microsoft.com/dotnet/sdk:8.0-bookworm-slim@sha256:1b955f179b02df4f0eb5fadedaa898cbe44d620a64aab52eec72c8e91d1355b5"
   dotnet_runtime_8_bookworm_slim: "mcr.microsoft.com/dotnet/runtime:8.0-bookworm-slim@sha256:21b0f8ba67bef2f121781d17a8e21956aeaa2d8da8e4b5db0da1ea8f91e2b6a1"
   # Digests recorded 2026-10-09 (iec104-interop); the Dockerfiles pin these by digest.
   # golang and debian are also the base images of own/go-iec60870-5/Dockerfile.
   # Rust image of codec/roboplc, recorded 2026-12-13 (rustc 1.100.1).
-  rust_1_100_slim_trixie: "docker.io/library/rust:1.100-slim-trixie@sha256:391b75c3f92c9be38199a8c5b93a4e05394f1b33e288aac99f327706f918a578"
-  debian_trixie_slim: "docker.io/library/debian:trixie-slim@sha256:8aa5a7bf5a1955bddbe7d74fcdd0b91ab30e74362a8b73af672b0481b35b44a0"
+  rust_1_100_slim_trixie: "docker.io/library/rust:1.100-slim-trixie@sha256:ad7ede69a91f2774ba938f9beeb7971568f056854f269b7be7b27cfb4d72062e"
+  debian_trixie_slim: "docker.io/library/debian:trixie-slim@sha256:faa19aad47c2bab02ff384beff2e98af8a452d6a089015a639b502e123d48979"
   maven_3_9_temurin_25: "docker.io/library/maven:3.9-eclipse-temurin-25@sha256:93b8a14ea2f412782e4e842651273b4d903e35cc496284f178fbbe2d67d00976"
-  golang_1_27_5_trixie: "docker.io/library/golang:1.27.5-trixie@sha256:0927a69e8e51ee2a7c8a9eebd81faf0dc9b363f3192a7e84f8c9b41635565f3c"
-  temurin_25_jre_noble: "docker.io/library/eclipse-temurin:25-jre-noble@sha256:22979b66470fe2b26bfe2716793388ddcc131cc6965772f1d0383c8154138fdd"
+  golang_1_27_5_trixie: "docker.io/library/golang:1.27.5-trixie@sha256:9e90ede802d84ae4c908cea5ebd9751386bd5c925d94e51c45b38844341e4e50"
+  temurin_25_jre_noble: "docker.io/library/eclipse-temurin:25-jre-noble@sha256:e1f573688f5faf6da5726c0edc3a52bfd8b160f512532ba3aa5a37a79d5c9ffb"
 
 images:
   iec101-lib60870: "ghcr.io/otfabric/iec60870-5-interop-iec101-lib60870"
