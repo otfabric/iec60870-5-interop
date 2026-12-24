@@ -157,6 +157,8 @@ jobs:
           TAG: ci
         run: |
           set -o pipefail
+          # The committed documents are of an earlier run: only this run's count.
+          rm -rf reports
           mkdir -p reports
           # The Makefile points ADAPTER_IMAGE_<standard>_otfabric at :$TAG, the image built above.
           REPORT_DIR=reports make -f own/go-iec60870-5/Makefile smoke interop STANDARD="${STANDARD}" REFERENCES_${STANDARD}="${REFERENCES}" 2>&1 | tee reports/interop.log
